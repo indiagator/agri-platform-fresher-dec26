@@ -38,6 +38,7 @@ Then ask: **"Use the smithy tools: what are my tasks?"**
 
 | You want to | Ask your agent something like |
 |---|---|
+| Catch up | "What's new for me in the smithy?" then "Mark those read." |
 | See your work | "What are my smithy tasks, and what is each one waiting on?" |
 | Start | "Move my shipment booking task to in progress." |
 | Send a pull request or a link | "Submit this pull request on my shipment booking task, with a two-line note." |
@@ -47,6 +48,25 @@ Then ask: **"Use the smithy tools: what are my tasks?"**
 | See your feedback | "Show the feedback and score on my tasks." |
 
 Everyone in the smithy can read comments on tasks. Your group's discussion is only for your group.
+
+## Your GitHub username
+
+We invite you to this repository by your GitHub username. Give it once: on the smithy page (the card at the top), in Your Account,
+or by asking your agent "Check my GitHub username *your-name*, then save it." Your agent shows you the account it found first; say
+yes only if it is yours.
+
+## What we tell you, and when
+
+Everything shows in the bell on the website, and your agent sees the same list ("What's new for me?"). Reading it in either place
+marks it read in both.
+
+| What happens | Email |
+|---|---|
+| A task is assigned to you, evaluated, or due tomorrow | Straight away (due tomorrow: at 07:55) |
+| A comment on your task, a reply in your thread, a new thread in your group, a task you were waiting on is submitted | In one summary at 08:00, only on days with something new |
+
+You can stop this smithy's emails from the link at the bottom of any of them, or with **Email me about this smithy** under
+**My tasks**. The bell carries on either way.
 
 ## What goes where
 
