@@ -5,34 +5,28 @@ VS Code or any other MCP client) reads your tasks and sends your work.
 
 ## Set it up once
 
-1. Sign in at https://tech.miristan.com and open
-   https://tech.miristan.com/smithies/chetu-fresher-dec26-smithy
-2. Open the **Connect your agent** tab, name a key (for example "laptop") and press **Create connection key**.
-3. Copy the key straight away: it is shown only once. It is **yours alone**, works for 30 days and only for this smithy.
-4. Keep it in an environment variable called `SMITHY_KEY`, never in this repository.
+One connection for your whole account: it reaches this smithy and every other you are in. You sign in; there is no key to copy.
+
+1. Sign in at https://tech.miristan.com, then open https://tech.miristan.com/connect.
+2. Pick your agent:
 
 | Your agent | What to do |
 |---|---|
-| **Claude Code** | Nothing more. This repository's `.mcp.json` reads `SMITHY_KEY`; start `claude` in this folder and approve the `smithy` server. |
-| **Codex** | Add the lines below to `~/.codex/config.toml`. |
-| **Any other** | The key's page shows the settings to paste. Paste them into your own user settings, not into a file in this repository. |
+| **Claude Code** | Nothing to paste. This repository's `.mcp.json` names the `bold-builder` server. Start `claude` in this folder, approve the server, type `/mcp` and sign in with your Bold Builder account. |
+| **Codex** | Add the lines below to `~/.codex/config.toml`, start Codex and sign in when it asks. |
+| **Claude or ChatGPT in the browser** | Press **Connect Claude** or **Connect ChatGPT** on https://tech.miristan.com/connect. |
+| **A tool that can't sign in** | Make a key on https://tech.miristan.com/connect, under "For tools that can't sign in". It shows the settings to paste. Paste them into your own user settings, never into a file in this repository. |
 
 ```toml
-[mcp_servers.smithy]
-url = "https://tech.miristan.com/api/hs/v1/smithy-mcp"
-bearer_token_env_var = "SMITHY_KEY"
+[mcp_servers.bold-builder]
+url = "https://tech.miristan.com/api/hs/v1/mcp"
 ```
 
-Setting the variable, in the terminal you start your agent from:
+Then ask: **"Call my_world, then: what are my smithy tasks?"**
 
-```bash
-export SMITHY_KEY=paste-your-key-here          # macOS, Linux
-```
-```powershell
-$env:SMITHY_KEY = "paste-your-key-here"        # Windows PowerShell
-```
-
-Then ask: **"Use the smithy tools: what are my tasks?"**
+**Moving from the old smithy key?** Old keys keep working in this smithy until their date. On
+https://tech.miristan.com/connect press **Replace** beside it. The tool names are different now: your agent should call `my_world`
+first. Remove the old `smithy` server and the `SMITHY_KEY` variable once the new connection works.
 
 ## Work with it every day
 
@@ -82,4 +76,4 @@ Submitting moves the task to **Submitted**, so send it when it is ready to be lo
 
 - Your agent can do only what you can do on the smithy page.
 - Everything it writes there is marked **via agent**, and it goes out in your name. Read it before you let it send.
-- If your key leaks, revoke it on the same tab and make a new one.
+- To stop an app, disconnect it on https://tech.miristan.com/connect. If a key leaks, revoke it there and make a new one.
