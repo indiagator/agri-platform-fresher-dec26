@@ -1,7 +1,7 @@
 # Module pages
 
 One page per module. The parts marked **decided** come from `shared-data-model.md` and change only by a pull request on that page.
-The parts marked **your group writes** are your spec's: fill them in as part of your Mon 28 Dec spec task, by pull request, and submit
+The parts marked **your group writes** are your spec's: fill them in as part of your Wed 30 Dec spec task, by pull request, and submit
 the link on that task in the smithy.
 
 | Module | Group | Page |
@@ -16,6 +16,5 @@ the link on that task in the smithy.
 | Billing (payments and invoices) | 8 | [billing.md](billing.md) |
 | Integration | Integration | [integration.md](integration.md) |
 
-**Dates for every group:** Mon 28 Dec spec and plan (smithy) · Tue 29 Dec Groups 4, 5 and 7 have reviewed their
-interfaces (`contracts.md`) · Mon 4 Jan
-your build task · Wed 6 Jan everything runs together (the sample story) · Wed 13 Jan final demo.
+**Dates for every group:** Tue 29 Dec Groups 4, 5 and 7 have reviewed their interfaces (`contracts.md`) · Wed 30 Dec intent, spec and plan
+(smithy) · Thu 31 Dec coding starts · Fri 8 Jan your build task · Mon 11 Jan everything runs together (the sample story) · Wed 13 Jan final demo.

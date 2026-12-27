@@ -1,6 +1,6 @@
 # Shared data model and API rules (draft 6)
 
-*AI-written draft, 27 December 2026. **It is agreed once Prateek merges it into `main`.** What changed since draft 4 is in section 11.*
+*AI-written draft, 27 December 2026. **Open for comments until Wed 30 December; final once Prateek merges it into `main`.** What changed since draft 4 is in section 11.*
 
 **The exact Java interfaces, column types, sample ids and error codes are in [`contracts.md`](contracts.md).**
 
@@ -210,7 +210,7 @@ modules depend on, Core, Catalogue and Orders, with those sample answers, and me
 - **`main` always builds and runs.** Nobody pushes to it directly.
 - **One branch per member,** named `g<group>/<first-name>`, for example `g4/aakash`.
 - **Merge small and often.** Bring `main` into your branch every morning, and open a pull request at least every second day. A
-  branch kept apart until 4 January will not join up by the 6th.
+  branch kept apart until 8 January will not join up by the 11th.
 - **A pull request needs** a passing build and one approval from another member of the group. A change to another module's folder
   also needs an approval from that group.
 - **Stay in your own module's folders.** Shared files (menu, build files, common styles) are changed only by Integration.
@@ -230,7 +230,7 @@ modules depend on, Core, Catalogue and Orders, with those sample answers, and me
   Machines.
 - **The ids are fixed**, and so are the sums: `contracts.md` section 7.
 
-This story is also the test on 6 January, when all modules run together.
+This story is also the test on 11 January, when all modules run together.
 
 ## 9. Where the work goes
 

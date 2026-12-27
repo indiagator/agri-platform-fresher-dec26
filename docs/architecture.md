@@ -39,7 +39,7 @@ flowchart BT
 Three of the eight stand alone on Core: Catalogue (which Orders then uses), Manpower and Machinery. Five form the trade chain:
 Catalogue → Orders → Documents, Logistics and Billing.
 
-## One order's life (the 6 January test)
+## One order's life (the 11 January test)
 
 The sample story from `shared-data-model.md` section 8, step by step. Solid arrows are calls through an `api/` interface or the web
 address the screen uses; dashed arrows are events.

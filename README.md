@@ -42,7 +42,7 @@ Run the tests with `./mvnw verify` in `backend`. Docker must be running.
 | `catalogue` | Group 7 |
 | `billing` | Group 8 |
 | `integration`, `shared`, everything outside the modules | Integration |
-| `example` | A small finished module to copy from; removed before 6 January |
+| `example` | A small finished module to copy from; removed before 11 January |
 
 Each module has a backend folder (`backend/src/main/java/com/agriplatform/<module>`) and a frontend folder
 (`frontend/src/modules/<module>`).

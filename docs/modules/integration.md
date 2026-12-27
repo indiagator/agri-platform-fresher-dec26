@@ -14,7 +14,7 @@
 
 **Does**
 - The home page, the menu, the dashboard (every module's `SummaryProvider`) and search (every module's `SearchProvider`).
-- Keeps `main` building, reviews changes to shared files, and runs the 6 January test: the sample story end to end.
+- Keeps `main` building, reviews changes to shared files, and runs the 11 January test: the sample story end to end.
 - Writes the first version of the Core, Catalogue and Orders interfaces, the shared helpers and the build checks (`contracts.md`).
 - Decides new events and new arrows in `architecture.md`, with the groups concerned.
 

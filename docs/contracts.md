@@ -1,6 +1,6 @@
 # Contracts between modules
 
-*AI-written draft, 27 December 2026. **It is agreed once Prateek merges it into `main`**, together with draft 6 of
+*AI-written draft, 27 December 2026. **Open for comments until Wed 30 December; final once Prateek merges it into `main`**, together with draft 6 of
 `shared-data-model.md`. That page says who owns what and the rules; this page gives the exact names and types.*
 
 **Find your part:** everyone reads sections 1, 2 and 6. Then: Core section 3.1, Catalogue 3.2, Orders 3.3. If you upload files, section 4.
@@ -306,7 +306,9 @@ public interface FileStore {
 | `GET /api/v1/core/me` | the token | the same, without `token` |
 
 - A wrong email and a wrong password give the same answer: 401 `WRONG_SIGN_IN`.
-- Every address needs a token except `login` and, if Group 5 builds it, `register`. **Core checks it for everyone**, in one place in front of all controllers;
+- **Signing up:** `POST /api/v1/core/register` with `{ "fullName", "email", "password" }` answers like `login`, with no companies yet. An email already in use answers
+  409 `EMAIL_TAKEN`.
+- Every address needs a token except `login` and `register`. **Core checks it for everyone**, in one place in front of all controllers;
   no other module reads the token.
 - What is inside the token is Group 5's choice. To everyone else it is just text.
 - In the frontend, `shared/api.ts` adds the token and the chosen company to every call, and a 401 opens the sign-in page. **Pages never do this
@@ -350,6 +352,7 @@ calls those modules: that would make a circle.
 | `UNAUTHORIZED` | 401 | No token, or it has run out |
 | `FORBIDDEN` | 403 | The role is too low, or not your company |
 | `NOT_FOUND` | 404 | No such record, or not yours |
+| `EMAIL_TAKEN` | 409 | Signing up with an email that is in use |
 | `PRODUCT_NOT_ACTIVE` | 409 | An enquiry on a hidden product |
 | `QUOTE_EXPIRED` | 409 | Accepting after `valid_until` |
 | `ORDER_NOT_CONFIRMED`, `ORDER_NOT_SHIPPED` | 409 | The order is not at the step needed |
@@ -410,7 +413,7 @@ skips a row that is already there. It does not send events. Never put sample row
 | Every table has `id`, `is_deleted`, `created_at`, `updated_at` | with this page |
 | No foreign key to another module's table | with this page |
 | Money is a `long`; no `float` or `double` anywhere | with this page |
-| Every module except Core and Integration has a `SearchProvider` and a `SummaryProvider` | 4 January |
+| Every module except Core and Integration has a `SearchProvider` and a `SummaryProvider` | 8 January |
 
 The application also shows its real web addresses on a page, `/swagger-ui.html`, made from the code. Look there before asking another group.
 
