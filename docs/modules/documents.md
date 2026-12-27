@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Backend package | `com.tarini.documents` (interface in `com.tarini.documents.api`) |
+| Backend package | `com.agriplatform.documents` (interface in `com.agriplatform.documents.api`) |
 | Frontend folder | `frontend/src/modules/documents/` |
 | Web addresses | `/api/v1/documents/...` |
 | Owns these tables | `document_types`, `trade_documents` |
@@ -19,13 +19,14 @@
 - Anything else only if another group asks for it in its spec
 
 **Rules it keeps**
-- The checklist is created when Orders sends `OrderConfirmed`
+- The checklist is created when Orders sends `OrderConfirmed`; when buyer and seller are in different countries, it also holds the
+  `CROSS_BORDER` documents
 - Statuses `MISSING`, `UPLOADED`, `ACCEPTED`, `REJECTED`; a rejection carries a reason
-- Files: see the open decision on file storage (`shared-data-model.md` section 10)
+- Files: a local folder, only the `file_key` in the database
 
 **Until the modules it uses are merged,** code against: Orders' `Orders` and the `OrderConfirmed` event (until merged: one sample confirmed order).
 
-**Sample data it loads:** Document types such as packing list and certificate of origin.
+**Sample data it loads:** Document types such as packing list, certificate of origin, plant health certificate, and export and import declarations.
 
 ## Your group writes
 

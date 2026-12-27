@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Backend package | `com.tarini.orders` (interface in `com.tarini.orders.api`) |
+| Backend package | `com.agriplatform.orders` (interface in `com.agriplatform.orders.api`) |
 | Frontend folder | `frontend/src/modules/orders/` |
 | Web addresses | `/api/v1/orders/...` |
 | Owns these tables | `enquiries`, `quotes`, `orders`, `order_lines` |

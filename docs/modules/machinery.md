@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Backend package | `com.tarini.machinery` (interface in `com.tarini.machinery.api`) |
+| Backend package | `com.agriplatform.machinery` (interface in `com.agriplatform.machinery.api`) |
 | Frontend folder | `frontend/src/modules/machinery/` |
 | Web addresses | `/api/v1/machinery/...` |
 | Owns these tables | `machines`, `machine_photos`, `machine_bookings` |
@@ -23,7 +23,7 @@
 
 **Until the modules it uses are merged,** code against: Core's `CurrentUser` and `Companies`.
 
-**Sample data it loads:** Bharat Farm Machines' machines and one booking.
+**Sample data it loads:** Steppe Machines' tractors, and one booking by Sunny Steppe Farm.
 
 ## Your group writes
 

@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Backend package | `com.tarini.core` (interface in `com.tarini.core.api`) |
+| Backend package | `com.agriplatform.core` (interface in `com.agriplatform.core.api`) |
 | Frontend folder | `frontend/src/modules/core/` |
 | Web addresses | `/api/v1/core/...` |
 | Owns these tables | `users`, `companies`, `company_members`, `notifications`, `activity_log` |
@@ -16,7 +16,7 @@
 
 **Offers in `api/`**
 - `CurrentUser`: who is signed in, their companies and their role in each
-- `Companies`: a company by id (name, kind, place)
+- `Companies`: a company by id (name, kinds, place)
 - `Notifications`: send one to a user (title, body, link)
 - `ActivityLog`: record who did what to which record
 
@@ -28,7 +28,7 @@
 
 **Until the modules it uses are merged,** code against: none (Core comes first; until it is merged, others stand in a fixed sample user and company).
 
-**Sample data it loads:** The three sample companies, their owners and staff, and three workers.
+**Sample data it loads:** The three sample companies, their owners and staff, and three workers from India.
 
 ## Your group writes
 

@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Backend package | `com.tarini.billing` (interface in `com.tarini.billing.api`) |
+| Backend package | `com.agriplatform.billing` (interface in `com.agriplatform.billing.api`) |
 | Frontend folder | `frontend/src/modules/billing/` |
 | Web addresses | `/api/v1/billing/...` |
 | Owns these tables | `invoices`, `invoice_lines`, `payments` |
@@ -20,7 +20,7 @@
 **Rules it keeps**
 - Invoices only from a `CONFIRMED` or later order; orders only, never bookings or jobs (decided)
 - An `ISSUED` invoice is never edited
-- Tax per line, rounded to the paisa (half up), then added; the rate: see the open decision on tax
+- Tax per line, rounded to the paisa (half up), then added; one sample rate per line
 - Payment status is worked out from the payments; payments never add up to more than the total
 - When it becomes `PAID`, send `InvoicePaid` (declared in `orders.api`)
 

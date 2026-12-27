@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Backend package | `com.tarini.integration` (no `api/`: nobody uses Integration) |
+| Backend package | `com.agriplatform.integration` (no `api/`: nobody uses Integration) |
 | Frontend folder | `frontend/src/modules/integration/`, plus the shared files: `App.tsx`, `shared/`, `styles.css` |
 | Owns these tables | none |
 | May use | every module |

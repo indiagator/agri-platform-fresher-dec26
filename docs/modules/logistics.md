@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Backend package | `com.tarini.logistics` (interface in `com.tarini.logistics.api`) |
+| Backend package | `com.agriplatform.logistics` (interface in `com.agriplatform.logistics.api`) |
 | Frontend folder | `frontend/src/modules/logistics/` |
 | Web addresses | `/api/v1/logistics/...` |
 | Owns these tables | `shipments`, `shipment_steps` |
@@ -20,11 +20,12 @@
 **Rules it keeps**
 - A shipment can be booked only for a `CONFIRMED` order; one order has one shipment that is not cancelled
 - On `PICKED_UP` it calls "mark shipped"; on `DELIVERED`, "mark delivered"
+- A shipment between two countries passes `AT_CUSTOMS`; one inside a country skips it
 - Every status change adds a `shipment_steps` row
 
 **Until the modules it uses are merged,** code against: Orders' `Orders` and `OrderSteps` (until merged: a stand-in that records the calls).
 
-**Sample data it loads:** The story's shipment, Nashik to Noida.
+**Sample data it loads:** The story's shipment, Krasnodar to Noida.
 
 ## Your group writes
 

@@ -1,7 +1,10 @@
-# Tarini (Chetu DEC26)
+# Agri Platform
 
-One product for the food trade and everything around it: catalogue, orders, documents, logistics, machinery, manpower and
-invoices. Eight groups build it together in the Chetu Fresher DEC26 Smithy.
+A bridge between India and farms in Russia: Indian buyers purchase what the farms grow, Indian workers find jobs on them, and the farms
+rent the machines they need. Later, Indian investors will fund farm projects.
+
+**This is a training project that every batch builds on.** This batch builds the base: catalogue, orders, documents, logistics, machinery,
+manpower and invoices, in eight groups. What comes after is in [Where this is going](docs/product.md).
 
 **Sample data only.** No real people, companies, payments or documents. The product has no AI features.
 
@@ -21,9 +24,10 @@ Run the tests with `./mvnw verify` in `backend`. Docker must be running.
 
 ## Read these before you write code
 
-1. [Shared data model and API rules](docs/shared-data-model.md): who owns what, and what the modules agree on
-2. [How we work in this repository](CONTRIBUTING.md): branches, pull requests, daily habits
-3. [Connect your agent to the smithy](docs/smithy.md): tasks, specs, write-ups and questions
+1. [Where this is going](docs/product.md): the whole product, and your module's place in it
+2. [Shared data model and API rules](docs/shared-data-model.md): who owns what, and what the modules agree on
+3. [How we work in this repository](CONTRIBUTING.md): branches, pull requests, daily habits
+4. [Connect your agent to the smithy](docs/smithy.md): tasks, specs, write-ups and questions
 
 ## Where things are
 
@@ -40,5 +44,5 @@ Run the tests with `./mvnw verify` in `backend`. Docker must be running.
 | `integration`, `shared`, everything outside the modules | Integration |
 | `example` | A small finished module to copy from; removed before 6 January |
 
-Each module has a backend folder (`backend/src/main/java/com/tarini/<module>`) and a frontend folder
+Each module has a backend folder (`backend/src/main/java/com/agriplatform/<module>`) and a frontend folder
 (`frontend/src/modules/<module>`).

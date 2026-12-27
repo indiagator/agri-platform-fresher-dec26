@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Backend package | `com.tarini.catalogue` (interface in `com.tarini.catalogue.api`) |
+| Backend package | `com.agriplatform.catalogue` (interface in `com.agriplatform.catalogue.api`) |
 | Frontend folder | `frontend/src/modules/catalogue/` |
 | Web addresses | `/api/v1/catalogue/...` |
 | Owns these tables | `products`, `product_photos`, `seller_profiles` |
@@ -24,7 +24,7 @@
 
 **Until the modules it uses are merged,** code against: Core's `CurrentUser` and `Companies`.
 
-**Sample data it loads:** Green Valley's onions at 2,500 paise a KG, and a few more products.
+**Sample data it loads:** Sunny Steppe Farm's yellow peas at 2,500 paise a KG, and a few more products.
 
 ## Your group writes
 

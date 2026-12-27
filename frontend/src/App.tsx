@@ -17,7 +17,7 @@ export default function App() {
   return (
     <>
       <header>
-        <NavLink to="/" className="brand">Tarini</NavLink>
+        <NavLink to="/" className="brand">Agri Platform</NavLink>
         <nav aria-label="Main">
           {modules.map(m => <NavLink key={m.path} to={m.path}>{m.label}</NavLink>)}
         </nav>

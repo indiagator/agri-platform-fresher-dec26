@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Backend package | `com.tarini.manpower` (interface in `com.tarini.manpower.api`) |
+| Backend package | `com.agriplatform.manpower` (interface in `com.agriplatform.manpower.api`) |
 | Frontend folder | `frontend/src/modules/manpower/` |
 | Web addresses | `/api/v1/manpower/...` |
 | Owns these tables | `jobs`, `worker_profiles` |
@@ -22,7 +22,7 @@
 
 **Until the modules it uses are merged,** code against: Core's `CurrentUser` and `Companies`.
 
-**Sample data it loads:** A few jobs from the sample companies, and the three workers' profiles.
+**Sample data it loads:** Sunny Steppe Farm's jobs, such as tractor driver, and the three Indian workers' profiles, with their languages.
 
 ## Your group writes
 

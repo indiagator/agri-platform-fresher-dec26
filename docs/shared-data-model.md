@@ -1,8 +1,8 @@
-# Shared data model and API rules (draft 4)
+# Shared data model and API rules (draft 5)
 
-*AI-written draft, 23 December 2026, for Prateek to edit. Not agreed yet, except what section 10 marks as decided.*
+*AI-written draft, 27 December 2026. **It is agreed once Prateek merges it into `main`.** What changed since draft 4 is in section 11.*
 
-For the Chetu Fresher DEC26 Smithy: one product, a broader Tarini, built by eight groups. This page fixes only what the groups
+One product, the Agri Platform, built by eight groups. The whole product is in `product.md`. This page fixes only what the groups
 share. The picture is in `architecture.md`, and each module's page in `docs/modules/`. Each group designs the inside of its own module in its spec.
 
 ## 1. Five ground rules
@@ -10,7 +10,7 @@ share. The picture is in `architecture.md`, and each module's page in `docs/modu
 1. **One owner per table.** Only the owning module reads or writes its tables in code. Everyone else calls that module's Java
    interface (section 7). One database does not mean shared tables.
 2. **Point, don't copy.** Store another module's record by its id. The one exception is a snapshot (section 5).
-3. **Sample data only.** No real people, companies, payments or documents, and nothing from the live Tarini app.
+3. **Sample data only.** No real people, companies, payments or documents, and nothing from any live app.
 4. **No AI features in the product.**
 5. **This page lives in the repository.** To change it, open a pull request on it, so every group sees it. Code follows only
    after it is merged.
@@ -23,11 +23,11 @@ share. The picture is in `architecture.md`, and each module's page in `docs/modu
 | Names | Tables plural, `snake_case`; JSON fields `camelCase` |
 | Time | `created_at`, `updated_at` in UTC; show Indian time on screen |
 | Date only | `YYYY-MM-DD` |
-| Money | Whole number of paise in `..._minor`, plus `currency` (`INR`). Never a decimal or float |
+| Money | Whole number of paise or kopecks in `..._minor`, plus `currency` (`INR` or `RUB`). Never a decimal or float. One record has one currency; nothing is converted |
 | Quantity | Decimal with 3 places, plus `unit`: `KG`, `TONNE`, `LITRE`, `PIECE`, `BAG` |
 | Status | Upper-case text from a fixed list, checked on the server |
 | Delete | Never removed: set `is_deleted` to true and leave it out of lists |
-| Place | `city`, `state`, `country` (two letters, such as `IN`), `pincode` |
+| Place | `city`, `state` (or region), `country` (two letters: `IN`, `RU`), `pincode`. **Always store the country** |
 
 ## 3. Who owns what
 
@@ -50,7 +50,7 @@ it may not rename or remove these.
 
 ### Platform core (Group 5)
 - **users**: `full_name`, `email` (unique), `password_hash` (never leaves this module), `phone`
-- **companies**: `name`, `kind` (`BUYER`, `SELLER`, `BOTH`), `city`, `state`, `country`, `pincode`
+- **companies**: `name`, `kinds` (a list: `BUYER`, `SELLER`, `FARM`, `MACHINE_OWNER`; a company can be several), `city`, `state`, `country`, `pincode`
 - **company_members**: `company_id`, `user_id`, `role` (`OWNER`, `STAFF`, `VIEWER`); one row per person per company
 - **notifications**: `user_id`, `title`, `body`, `link`, `read_at`
 - **activity_log**: `user_id`, `company_id`, `module`, `action`, `record_type`, `record_id`
@@ -67,19 +67,20 @@ it may not rename or remove these.
 - **order_lines**: `order_id`, `product_id`, `product_name`, `quantity`, `unit`, `unit_price_minor`, `line_total_minor`
 
 ### Trade facilitation (Group 1)
-- **document_types**: `code` (such as `PACKING_LIST`, `CERTIFICATE_OF_ORIGIN`), `name`, `applies_when`
+- **document_types**: `code` (such as `PACKING_LIST`, `CERTIFICATE_OF_ORIGIN`, `PLANT_HEALTH_CERTIFICATE`, `EXPORT_DECLARATION`,
+  `IMPORT_DECLARATION`), `name`, `applies_when` (`ALWAYS`, `CROSS_BORDER`)
 - **trade_documents**: `order_id`, `document_type_id`, `file_name`, `file_key`, `status` (`MISSING`, `UPLOADED`, `ACCEPTED`, `REJECTED`), `reason`
 
 ### Logistics (Group 2)
-- **shipments**: `order_id`, pick-up place, delivery place, `pickup_on`, `deliver_by`, `weight_kg`, `status` (`BOOKED`, `PICKED_UP`, `IN_TRANSIT`, `DELIVERED`, `CANCELLED`)
+- **shipments**: `order_id`, pick-up place, delivery place, `pickup_on`, `deliver_by`, `weight_kg`, `status` (`BOOKED`, `PICKED_UP`, `IN_TRANSIT`, `AT_CUSTOMS`, `DELIVERED`, `CANCELLED`)
 - **shipment_steps**: `shipment_id`, `status`, `place`, `happened_at`, `note`
 
 ### Manpower (Group 3)
-- **jobs**: `company_id`, `title`, `skill`, `city`, `state`, `starts_on`, `ends_on`, `people_needed`, `pay_minor`, `currency`, `pay_per` (`DAY`, `MONTH`), `status` (`OPEN`, `CLOSED`)
-- **worker_profiles**: `user_id` (unique), `skills` (list), `city`, `state`, `available_from`, `available_to`
+- **jobs**: `company_id`, `title`, `skill`, `city`, `state`, `country`, `starts_on`, `ends_on`, `people_needed`, `pay_minor`, `currency`, `pay_per` (`DAY`, `MONTH`), `status` (`OPEN`, `CLOSED`)
+- **worker_profiles**: `user_id` (unique), `skills` (list), `languages` (list), `city`, `state`, `country`, `available_from`, `available_to`
 
 ### Machinery (Group 6)
-- **machines**: `company_id` (the owner), `name`, `type`, `condition`, `city`, `state`, `price_per_day_minor`, `currency`, `status` (`ACTIVE`, `HIDDEN`)
+- **machines**: `company_id` (the owner), `name`, `type`, `condition`, `city`, `state`, `country`, `price_per_day_minor`, `currency`, `status` (`ACTIVE`, `HIDDEN`)
 - **machine_bookings**: `machine_id`, `renter_company_id`, `starts_on`, `ends_on`, `total_minor`, `currency`, `status` (`REQUESTED`, `ACCEPTED`, `DECLINED`, `CANCELLED`)
 
 ### Payments and invoices (Group 8)
@@ -102,11 +103,13 @@ it may not rename or remove these.
 - **Snapshots.** An order line keeps the product's name and price as they were when ordered, and an invoice line keeps the order
   line's. A later price change never alters an old order or invoice.
 - **Shipments** can be booked only for a `CONFIRMED` order. One order has one shipment that is not cancelled.
-- **Documents.** The checklist is created when the order is `CONFIRMED` (Orders announces it with an event, section 7).
+- **Documents.** The checklist is created when the order is `CONFIRMED` (Orders announces it with an event, section 7). When buyer and
+  seller are in different countries, it also holds the `CROSS_BORDER` documents.
+- **Customs.** A shipment between two countries passes `AT_CUSTOMS`; one inside a country skips it. The order stays `SHIPPED` meanwhile.
 - **Invoices** are created from a `CONFIRMED` or later order, and only from orders: machine bookings and jobs are not invoiced.
   An `ISSUED` invoice is never edited. When an invoice becomes `PAID`, Billing sends `InvoicePaid`; Orders shows "paid" on the order,
   which is not a new step.
-- **Money sums.** Work out tax per line, round to the nearest paisa (half goes up), then add the lines.
+- **Money sums.** Work out tax per line, round to the nearest paisa or kopeck (half goes up), then add the lines.
 - **Payment status** is worked out from the payments, never typed in. Payments can never add up to more than the total.
 - **Bookings.** Two `ACCEPTED` bookings of one machine never overlap. The first and last day both count as booked.
 
@@ -142,7 +145,7 @@ it may not rename or remove these.
 backend is a *modulith*: one application, split into modules whose borders are checked by a test.
 
 ```
-backend/src/main/java/com/tarini/
+backend/src/main/java/com/agriplatform/
   shared/  core/  catalogue/  orders/  documents/  logistics/  manpower/  machinery/  billing/  integration/
 frontend/src/modules/
   core/  catalogue/  orders/  documents/  logistics/  manpower/  machinery/  billing/  integration/
@@ -201,10 +204,14 @@ code every group merges is its `api/` package, by **Tue 29 December**. Nobody wa
 
 ## 8. Sample data everyone loads
 
-- **Companies:** Green Valley Foods (seller, Nashik), Metro Fresh Traders (buyer, Noida), Bharat Farm Machines (seller, Ludhiana)
-- **People:** one `OWNER` and one `STAFF` for each company, and three workers, all with `@example.com` addresses
-- **One full story:** Metro Fresh asks Green Valley for 500 KG of onions, gets a quote of 2,500 paise a KG and accepts. The order
-  total is 1,250,000 paise (₹12,500). It is confirmed, shipped with its documents, delivered, invoiced and part paid.
+- **Companies:** Sunny Steppe Farm (`SELLER`, `FARM`; Krasnodar, `RU`), Metro Fresh Traders (`BUYER`; Noida, `IN`), Steppe Machines
+  (`MACHINE_OWNER`; Krasnodar, `RU`). All invented
+- **People:** one `OWNER` and one `STAFF` for each company, and three workers from India, all with `@example.com` addresses
+- **One full story:** Metro Fresh asks Sunny Steppe Farm for 500 KG of yellow peas, gets a quote of 2,500 paise a KG and accepts. The order
+  total is 1,250,000 paise (₹12,500). It is confirmed, shipped with its documents, held at customs and
+  released, delivered, invoiced and part paid.
+- **Beside it:** the farm posts a job for tractor drivers, an Indian worker's profile matches it, and the farm books a tractor from Steppe
+  Machines.
 
 This story is also the test on 6 January, when all modules run together.
 
@@ -222,14 +229,31 @@ Members work with the smithy from their own editor, through its MCP server. The 
 
 **Decided (Prateek, 23 December 2026)**
 - One shared modulith codebase, in Java Spring Boot and React.
-- One GitHub repository, `indiagator/tarini-chetu-dec26`, with a branch per member. Public since 23 December, so that `main`
+- One GitHub repository, this one, with a branch per member. Public since 23 December, so that `main`
   can be protected: changes reach it only by a reviewed pull request with a passing build.
 - Billing invoices orders only; machine bookings and jobs are settled outside the app.
 - When an invoice is fully paid, Billing sends `InvoicePaid`, declared in `orders.api`.
 - Java 21, Spring Boot 4, React 18 with Vite, PostgreSQL 16.
 - Everything that is not code goes to the smithy through its MCP server.
 
-**Still to decide**
-1. **Who merges into `main`.** *Suggested: any member once the checks in section 7 pass; Prateek for shared files.*
-2. **File storage** for photos and documents. *Suggested: a local folder, with only the `file_key` in the database.*
-3. **Tax.** *Suggested: one sample rate per invoice line, with no attempt at real GST rules.*
+**Decided when Prateek merges this draft**
+- **Who merges into `main`:** any member, once the checks in section 7 pass. Prateek for shared files.
+- **File storage** for photos and documents: a local folder, with only the `file_key` in the database.
+- **Tax:** one sample rate per invoice line, with no attempt at real tax rules in either country.
+
+## 11. What changed since draft 4
+
+The product is a bridge between India and farms in Russia (`product.md`), so the base must hold two countries. **The modules, who owns which table, the
+order steps and the API rules did not change.**
+
+| Group | What to change in your spec |
+|---|---|
+| Everyone | The name is Agri Platform; the Java package is `com.agriplatform` |
+| 1 Documents | Cross-border documents, and `applies_when` |
+| 2 Logistics | The `AT_CUSTOMS` step, for shipments between countries |
+| 3 Manpower | `country` on jobs and profiles; `languages` on profiles |
+| 4 Orders | Only the sample story |
+| 5 Core | `companies.kind` became `kinds`, a list |
+| 6 Machinery | `country` on machines; the farm is the renter in the sample |
+| 7 Catalogue | Only the sample story |
+| 8 Billing | `RUB` is allowed; only the sample story otherwise |

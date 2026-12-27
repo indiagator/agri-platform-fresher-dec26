@@ -1,9 +1,9 @@
-# How Tarini fits together
+# How the Agri Platform fits together
 
-*AI-written draft, 23 December 2026, for Prateek to edit. The rules themselves are in `shared-data-model.md`; this page is the
+*AI-written draft, 27 December 2026. The rules themselves are in `shared-data-model.md`; this page is the
 picture. Diagrams are Mermaid: GitHub draws them.*
 
-Tarini is one application with eight modules, built by eight groups, plus Integration, which joins them into one product. Each module
+The Agri Platform is one application with eight modules, built by eight groups, plus Integration, which joins them into one product. Each module
 owns its tables and offers a small Java interface in its `api/` package. Nothing else of a module is visible to the others.
 
 ## Who may use whom
@@ -47,13 +47,13 @@ address the screen uses; dashed arrows are events.
 ```mermaid
 sequenceDiagram
   actor Buyer as Metro Fresh (buyer)
-  actor Seller as Green Valley (seller)
+  actor Seller as Sunny Steppe Farm (seller)
   participant CAT as Catalogue
   participant ORD as Orders
   participant DOC as Documents
   participant LOG as Logistics
   participant BIL as Billing
-  Buyer->>CAT: finds onions, ₹25/KG
+  Buyer->>CAT: finds yellow peas, ₹25/KG
   Buyer->>ORD: enquiry, 500 KG
   ORD->>CAT: product by id (name, price, seller)
   Seller->>ORD: quote, 2,500 paise/KG
@@ -61,9 +61,10 @@ sequenceDiagram
   Seller->>ORD: confirm → CONFIRMED
   ORD-->>DOC: OrderConfirmed
   DOC->>DOC: creates the checklist (MISSING)
-  Seller->>DOC: uploads packing list, certificate
+  Seller->>DOC: uploads packing list, certificates, declarations
   Seller->>LOG: books shipment (order must be CONFIRMED)
   LOG->>ORD: mark shipped (on PICKED_UP) → SHIPPED
+  LOG->>LOG: AT_CUSTOMS, then released
   LOG->>ORD: mark delivered (on DELIVERED) → DELIVERED
   Seller->>BIL: invoice from the order (lines snapshot)
   Buyer->>BIL: pays part → PART_PAID

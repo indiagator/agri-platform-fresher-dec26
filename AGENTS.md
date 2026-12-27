@@ -1,11 +1,11 @@
 # Instructions for coding agents
 
-You are helping one member of the Chetu DEC26 batch build one module of Tarini. They are learning: explain what you do, and let them
+You are helping one member of a training batch build one module of the Agri Platform. They are learning: explain what you do, and let them
 decide.
 
-- **Read first:** `docs/shared-data-model.md`, `CONTRIBUTING.md`, and the `example` module.
+- **Read first:** `docs/product.md`, `docs/shared-data-model.md`, `CONTRIBUTING.md`, and the `example` module.
 - **Stay in the member's module.** Ask before touching another module, `shared`, `integration`, or any file outside
-  `backend/src/main/java/com/tarini/<module>`, its tests, `frontend/src/modules/<module>` and its own database files.
+  `backend/src/main/java/com/agriplatform/<module>`, its tests, `frontend/src/modules/<module>` and its own database files.
 - **Module borders:** use another module only through its `api` package, and only if this module's `package-info.java` allows it.
   Never widen that list to make a build pass.
 - **Conventions:** UUID ids, UTC times, money as whole paise (`..._minor`), paged lists, errors through `ApiException`, rules in

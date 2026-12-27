@@ -51,14 +51,14 @@ module's `package-info.java`, no circles, and tables that match the code.
 Start flat, as `example` is; split into sub-packages only past about fifteen files.
 
 ```
-backend/src/main/java/com/tarini/<module>/
+backend/src/main/java/com/agriplatform/<module>/
   package-info.java          the modules you may use (do not change without Integration)
   api/                       what other modules may use: interfaces, records, events. Nothing else is visible to them
   <Thing>.java               the table's entity
   <Thing>Repository.java     database access
   <Thing>Service.java        the rules; implements your api/ interface
   <Thing>Controller.java     web addresses only: check input, call one service method, return
-backend/src/test/java/com/tarini/<module>/   your tests
+backend/src/test/java/com/agriplatform/<module>/   your tests
 frontend/src/modules/<module>/
   index.tsx                  your menu entry and first page (exports an AppModule)
   pages/                     one file per page
