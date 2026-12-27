@@ -12,7 +12,7 @@
 | Owns these tables | `shipments`, `shipment_steps` |
 | May use | Core, Orders |
 | Used by | Integration |
-| Events | none |
+| Events | hears `OrderCancelled` |
 
 **Offers in `api/`**
 - `SearchProvider`, `SummaryProvider`
@@ -21,6 +21,7 @@
 - A shipment can be booked only for a `CONFIRMED` order; one order has one shipment that is not cancelled
 - On `PICKED_UP` it calls "mark shipped"; on `DELIVERED`, "mark delivered"
 - A shipment between two countries passes `AT_CUSTOMS`; one inside a country skips it
+- Hearing `OrderCancelled` cancels a `BOOKED` shipment
 - Every status change adds a `shipment_steps` row
 
 **Until the modules it uses are merged,** code against: Orders' `Orders` and `OrderSteps` (until merged: a stand-in that records the calls).
@@ -31,7 +32,7 @@
 
 - **Screens:** each page, who sees it, what it does.
 - **Web addresses:** each one, its request and answer.
-- **The `api/` interface:** exact method names and records, merged by **Tue 29 Dec** with a stand-in behind it.
+- **Your `SearchProvider` and `SummaryProvider`:** what a person can find, and the numbers they see. You have no other interface to write.
 - **Your own tables' extra fields**, beyond the shared ones.
 - **What you need from other groups** that is not decided above: raise it as a comment on the "Shared data model and API rules"
   task in the smithy, not by changing their module.

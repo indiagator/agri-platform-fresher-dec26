@@ -37,12 +37,12 @@ Nobody pushes straight to `main`.
 ## Building a module
 
 1. Read `example`, in both the backend and the frontend. It is a whole module in miniature.
-2. Merge your `api` package first, by **Tuesday 29 December**: the interface and records other groups will use, with a stand-in
-   that returns sample answers.
-3. Then fill in the real thing behind it, one small pull request at a time.
+2. Read `docs/contracts.md`. Groups 4, 5 and 7 review their `api` package there by **Tuesday 29 December**; the sample answers behind it let
+   everyone else start at once.
+3. Then build the real thing, one small pull request at a time.
 
 **Rules the build checks for you:** no reaching into another module's private code, nothing beyond the allowed list in your
-module's `package-info.java`, no circles, and tables that match the code.
+module's `package-info.java`, no circles, tables that match the code, and the checks in `docs/contracts.md` section 8.
 
 **Rules you check:** rules live in the service, not the controller; money is a whole number of paise; lists are paged.
 

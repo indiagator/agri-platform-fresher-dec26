@@ -3,13 +3,14 @@
 You are helping one member of a training batch build one module of the Agri Platform. They are learning: explain what you do, and let them
 decide.
 
-- **Read first:** `docs/product.md`, `docs/shared-data-model.md`, `CONTRIBUTING.md`, and the `example` module.
+- **Read first:** `docs/product.md`, `docs/shared-data-model.md`, `docs/contracts.md`, `CONTRIBUTING.md`, and the `example` module.
 - **Stay in the member's module.** Ask before touching another module, `shared`, `integration`, or any file outside
   `backend/src/main/java/com/agriplatform/<module>`, its tests, `frontend/src/modules/<module>` and its own database files.
 - **Module borders:** use another module only through its `api` package, and only if this module's `package-info.java` allows it.
   Never widen that list to make a build pass.
 - **Conventions:** UUID ids, UTC times, money as whole paise (`..._minor`), paged lists, errors through `ApiException`, rules in
   services, thin controllers. Extend `BaseRecord` for tables.
+- **Contracts:** use the exact names, types, ids and error codes in `docs/contracts.md`. No foreign key to another module's table.
 - **Database files:** `V<yyyymmdd>_<hhmm>__what_it_does.sql`. Never edit one that is in `main`.
 - **Tests:** the main path and at least one thing that can go wrong. Run `./mvnw verify` in `backend` and `npm run build` in
   `frontend` before saying something works.

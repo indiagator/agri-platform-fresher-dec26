@@ -28,7 +28,7 @@
 
 - **Screens:** each page, who sees it, what it does.
 - **Web addresses:** each one, its request and answer.
-- **The `api/` interface:** exact method names and records, merged by **Tue 29 Dec** with a stand-in behind it.
+- **Your `SearchProvider` and `SummaryProvider`:** what a person can find, and the numbers they see. You have no other interface to write.
 - **Your own tables' extra fields**, beyond the shared ones.
 - **What you need from other groups** that is not decided above: raise it as a comment on the "Shared data model and API rules"
   task in the smithy, not by changing their module.

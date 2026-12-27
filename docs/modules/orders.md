@@ -12,29 +12,31 @@
 | Owns these tables | `enquiries`, `quotes`, `orders`, `order_lines` |
 | May use | Core, Catalogue |
 | Used by | Documents, Logistics, Billing |
-| Events | sends `OrderConfirmed`; hears `InvoicePaid` |
+| Events | sends `OrderConfirmed`, `OrderCancelled`; hears `InvoicePaid` |
 
 **Offers in `api/`**
 - `Orders`: an order by id, with its lines
 - `OrderSteps`: mark shipped, mark delivered (for Logistics only)
 - Event `OrderConfirmed(orderId)`, which Orders sends
+- Event `OrderCancelled(orderId)`, which Orders sends
 - Event `InvoicePaid(orderId, invoiceId, paidOn)`, declared here and sent by Billing (see `architecture.md`, Events)
 - `SearchProvider`, `SummaryProvider`
 
 **Rules it keeps**
 - Only Orders changes an order's status; the steps and who may trigger each are in `shared-data-model.md` section 5
 - An order line keeps the product's name and price as they were (snapshot)
-- Hearing `InvoicePaid` shows "paid" on the order; it is not a new step
+- Hearing `InvoicePaid` sets `paid_on` and shows "paid" on the order; it is not a new step
 
 **Until the modules it uses are merged,** code against: Catalogue's `Products` (until it is merged: one sample product).
 
-**Sample data it loads:** The story's enquiry, quote and order (1,250,000 paise).
+**Sample data it loads:** The story's enquiry, quote and order (1,250,000 paise), and a second order waiting at `CONFIRMED`.
 
 ## Your group writes
 
 - **Screens:** each page, who sees it, what it does.
 - **Web addresses:** each one, its request and answer.
-- **The `api/` interface:** exact method names and records, merged by **Tue 29 Dec** with a stand-in behind it.
+- **The `api/` interface** is written for you in `contracts.md` section 3.3, with sample answers behind it. Review it by **Tue 29 Dec**, then
+  replace the sample answers with the real thing.
 - **Your own tables' extra fields**, beyond the shared ones.
 - **What you need from other groups** that is not decided above: raise it as a comment on the "Shared data model and API rules"
   task in the smithy, not by changing their module.

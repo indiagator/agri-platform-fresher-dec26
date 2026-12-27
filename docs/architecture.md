@@ -1,6 +1,6 @@
 # How the Agri Platform fits together
 
-*AI-written draft, 27 December 2026. The rules themselves are in `shared-data-model.md`; this page is the
+*AI-written draft, 27 December 2026. The rules themselves are in `shared-data-model.md`, and the exact interfaces in `contracts.md`; this page is the
 picture. Diagrams are Mermaid: GitHub draws them.*
 
 The Agri Platform is one application with eight modules, built by eight groups, plus Integration, which joins them into one product. Each module
@@ -77,9 +77,10 @@ sequenceDiagram
 | Event | Declared in | Sent by | Heard by | Why it lives there |
 |---|---|---|---|---|
 | `OrderConfirmed(orderId)` | `orders.api` | Orders | Documents | Documents already depends on Orders |
+| `OrderCancelled(orderId)` | `orders.api` | Orders | Logistics, Billing | Both already depend on Orders |
 | `InvoicePaid(orderId, invoiceId, paidOn)` | `orders.api` | Billing | Orders (shows "paid") | Billing depends on Orders. Declaring it in `billing.api` would make Orders depend on Billing: a circle |
 
-**The rule behind the second row:** an event is declared by the module lower in the picture, so the arrow only points down. Ask
+**The rule behind the last row:** an event is declared by the module lower in the picture, so the arrow only points down. Ask
 Integration before adding an event; it goes on this page and in `shared-data-model.md` in the same pull request.
 
 ## Who changes what

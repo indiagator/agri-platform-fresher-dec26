@@ -16,5 +16,6 @@ the link on that task in the smithy.
 | Billing (payments and invoices) | 8 | [billing.md](billing.md) |
 | Integration | Integration | [integration.md](integration.md) |
 
-**Dates for every group:** Mon 28 Dec spec and plan (smithy) · Tue 29 Dec your `api/` package merged, with a stand-in · Mon 4 Jan
+**Dates for every group:** Mon 28 Dec spec and plan (smithy) · Tue 29 Dec Groups 4, 5 and 7 have reviewed their
+interfaces (`contracts.md`) · Mon 4 Jan
 your build task · Wed 6 Jan everything runs together (the sample story) · Wed 13 Jan final demo.

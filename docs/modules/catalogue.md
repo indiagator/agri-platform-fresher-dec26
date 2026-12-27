@@ -20,6 +20,7 @@
 
 **Rules it keeps**
 - Only a seller company's `OWNER` or `STAFF` changes its products
+- Photos go through the shared `FileStore`
 - A `HIDDEN` product is not offered, but old orders still show it by their snapshot
 
 **Until the modules it uses are merged,** code against: Core's `CurrentUser` and `Companies`.
@@ -30,7 +31,8 @@
 
 - **Screens:** each page, who sees it, what it does.
 - **Web addresses:** each one, its request and answer.
-- **The `api/` interface:** exact method names and records, merged by **Tue 29 Dec** with a stand-in behind it.
+- **The `api/` interface** is written for you in `contracts.md` section 3.2, with sample answers behind it. Review it by **Tue 29 Dec**, then
+  replace the sample answers with the real thing.
 - **Your own tables' extra fields**, beyond the shared ones.
 - **What you need from other groups** that is not decided above: raise it as a comment on the "Shared data model and API rules"
   task in the smithy, not by changing their module.
