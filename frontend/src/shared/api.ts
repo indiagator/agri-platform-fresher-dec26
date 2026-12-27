@@ -1,22 +1,84 @@
-/** Every call to the backend goes through here, so sign-in and errors are handled once. */
+/**
+ * Every call to the backend goes through here, so sign-in and errors are handled once (docs/contracts.md, section 5).
+ * It adds the token and the chosen company (X-Company-Id) to every call, and a 401 opens the sign-in page.
+ * Pages never do this themselves. Shared file: changed only by Integration.
+ */
 export class ApiError extends Error {
   constructor(readonly status: number, readonly error: string, message: string) { super(message) }
 }
 
 export interface Paged<T> { items: T[]; page: number; size: number; total: number }
 
+/** Group 5 builds this page in the core module. */
+export const SIGN_IN_PAGE = '/core/sign-in'
+
+const TOKEN_KEY = 'agri-platform.token'
+const COMPANY_KEY = 'agri-platform.company'
+
+/** The calls that answer 401 for a wrong password: they never send the person to the sign-in page. */
+const SIGN_IN_CALLS = ['/core/login', '/core/register']
+
+export const session = {
+  token: (): string | null => localStorage.getItem(TOKEN_KEY),
+  companyId: (): string | null => localStorage.getItem(COMPANY_KEY),
+
+  /**
+   * After a successful POST /core/login. Keeps the chosen company if the person still belongs to it; with exactly one
+   * company, chooses it; otherwise leaves the choice to the person.
+   */
+  signedIn(token: string, companyIds: string[]) {
+    localStorage.setItem(TOKEN_KEY, token)
+    const chosen = localStorage.getItem(COMPANY_KEY)
+    if (chosen && companyIds.includes(chosen)) return
+    if (companyIds.length === 1) localStorage.setItem(COMPANY_KEY, companyIds[0])
+    else localStorage.removeItem(COMPANY_KEY)
+  },
+
+  chooseCompany(companyId: string | null) {
+    if (companyId) localStorage.setItem(COMPANY_KEY, companyId)
+    else localStorage.removeItem(COMPANY_KEY)
+  },
+
+  signOut() {
+    localStorage.removeItem(TOKEN_KEY)
+    localStorage.removeItem(COMPANY_KEY)
+  },
+}
+
+/** Sends the person to sign in, and back to this page afterwards. */
+function toSignIn() {
+  session.signOut()
+  if (window.location.pathname.startsWith(SIGN_IN_PAGE)) return
+  const back = window.location.pathname + window.location.search
+  window.location.assign(`${SIGN_IN_PAGE}?next=${encodeURIComponent(back)}`)
+}
+
+/** The headers every call carries. */
+function headers(withBody: boolean): Record<string, string> {
+  const h: Record<string, string> = {}
+  if (withBody) h['Content-Type'] = 'application/json'
+  const token = session.token()
+  if (token) h['Authorization'] = `Bearer ${token}`
+  const company = session.companyId()
+  if (company) h['X-Company-Id'] = company
+  return h
+}
+
 export async function api<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
   const response = await fetch(`/api/v1${path}`, {
     method: init.method ?? 'GET',
-    headers: { 'Content-Type': 'application/json' },
+    headers: headers(init.body !== undefined),
     body: init.body === undefined ? undefined : JSON.stringify(init.body),
   })
   if (response.status === 204) return undefined as T
   const data = await response.json().catch(() => null)
-  if (!response.ok) throw new ApiError(response.status, data?.error ?? 'UNKNOWN', data?.message ?? 'Something went wrong. Try again.')
+  if (!response.ok) {
+    if (response.status === 401 && !SIGN_IN_CALLS.includes(path)) toSignIn()
+    throw new ApiError(response.status, data?.error ?? 'UNKNOWN', data?.message ?? 'Something went wrong. Try again.')
+  }
   return data as T
 }
 
-/** Paise to rupees, for display only. */
+/** Paise to rupees (or kopecks to roubles), for display only. */
 export const money = (minor: number, currency = 'INR') =>
   new Intl.NumberFormat('en-IN', { style: 'currency', currency }).format(minor / 100)

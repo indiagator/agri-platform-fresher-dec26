@@ -68,8 +68,8 @@ public final class Amounts {
 }
 ```
 
-Already there: `ApiException`, `PageResponse`, `BaseRecord`, `SearchProvider`, `SummaryProvider`. Being added: `ApiException.unauthorized()`
-for 401, and `FileStore` (section 4).
+Already there: `ApiException` (with `unauthorized()` for 401), `PageResponse`, `BaseRecord`, `SearchProvider`, `SummaryProvider`, and the three
+above. Being added: `FileStore` (section 4).
 
 ## 3. The Java interfaces
 
@@ -267,6 +267,10 @@ public record InvoicePaid(UUID orderId, UUID invoiceId, LocalDate paidOn) {}
 | `OrderSteps` | Checks the step and remembers it until the application restarts |
 | `Notifications`, `ActivityLog` | Writes a line to the console |
 
+Each sample class sits inside its module (for example `core/SampleCurrentUser.java`), not in `api/`. **Delete it in the same pull request that
+adds the real one**, or the application finds two and does not start. With no `X-Company-Id`, `companyId()` answers `COMPANY_REQUIRED`, as the
+real one will. The sample companies' states and pincodes and the products' category (`Pulses`) and grade (`A`) are invented to fill the records.
+
 ## 4. Files (Documents, Catalogue, Machinery)
 
 One shared store, so three groups do not write three.
@@ -306,7 +310,9 @@ public interface FileStore {
   no other module reads the token.
 - What is inside the token is Group 5's choice. To everyone else it is just text.
 - In the frontend, `shared/api.ts` adds the token and the chosen company to every call, and a 401 opens the sign-in page. **Pages never do this
-  themselves.**
+  themselves.** The sign-in page is `/core/sign-in` (Group 5), opened with `?next=` the page to return to. After a good sign-in, call
+  `session.signedIn(token, companyIds)`; a person with more than one company chooses with `session.chooseCompany(id)`. A 401 from `login` or
+  `register` is a wrong password, not a lost sign-in, so it does not open the page.
 
 ## 6. Web addresses
 
