@@ -82,3 +82,19 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
 /** Paise to rupees (or kopecks to roubles), for display only. */
 export const money = (minor: number, currency = 'INR') =>
   new Intl.NumberFormat('en-IN', { style: 'currency', currency }).format(minor / 100)
+
+/** A moment from the backend (UTC), shown in India time: "28 Dec 2026, 11:00 am". */
+export const dateTime = (iso: string) =>
+  new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' }).format(new Date(iso))
+
+/** A date with no time ("2026-12-28"), shown as "28 Dec 2026" on any computer's clock. */
+export const date = (day: string) =>
+  new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(`${day}T00:00:00Z`))
+
+/** Filters for a list address: query({ q: 'peas', status: '' }) is "?q=peas". Empty values are left out. */
+export function query(filters: Record<string, string | undefined | null>): string {
+  const params = new URLSearchParams()
+  for (const [name, value] of Object.entries(filters)) if (value) params.set(name, value)
+  const text = params.toString()
+  return text ? `?${text}` : ''
+}

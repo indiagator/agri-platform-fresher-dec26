@@ -1,9 +1,8 @@
 import type { AppModule } from '../../shared/module'
+import HomePage from './pages/HomePage'
 
-/** The home page. Integration builds the dashboard and search here. */
-function Page() {
-  return <><h1>Agri Platform</h1><p>A bridge between India and farms in Russia: buy what they grow, move it, and find the people and machines it takes.</p></>
-}
+export { default as SearchBox } from './components/SearchBox'
 
-const module: AppModule = { path: '/', label: 'Home', Page }
+/** The home page (dashboard) and, through SearchBox, the search in the menu. Integration builds this module. */
+const module: AppModule = { path: '/', label: 'Home', Page: HomePage }
 export default module
