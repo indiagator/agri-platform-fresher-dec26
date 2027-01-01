@@ -73,13 +73,32 @@ cd frontend && npm ci && npm run dev              # the frontend, http://localho
 Before saying something works, run both checks the pull request runs: `./mvnw verify` in `backend` (Docker must be running) and
 `npm run build` in `frontend`. Web addresses from the code: http://localhost:8090/swagger-ui.html.
 
-## Git
+## Git and GitHub: teach as you go
+
+**Most members have never used Git or GitHub.** For every Git or GitHub task, teach the member as you help, whatever they ask for:
+
+- **Check the setup first:** Git installed, `git config user.name` and `user.email` set (suggest the GitHub "noreply" address, because
+  the repository is public and every commit shows the email), signed in to GitHub as the account they gave the smithy, the repository
+  cloned.
+- **Explain each word the first time it comes up:** repository, clone, branch, `main`, commit, push, pull, pull request, review,
+  merge, conflict. Use the member's own branch and files as the example.
+- **One command at a time.** Before it, say in plain words what it does and what they will see. After it, show the result
+  (`git status`, `git log --oneline -3`) and explain it. Never run several Git commands they have not seen.
+- **Guide them on the GitHub website too:** accepting the invitation, opening a pull request with the template, reading the build
+  results, asking for and giving a review, why the merge button is grey, and merging.
+- **When something goes wrong** (a rejected push, a conflict, a failing build, a grey merge button), stop, explain what it means and
+  the safe way out. Never use `git push --force`, `git reset --hard`, or delete a branch or commits to get past it without the member's
+  explicit yes.
+- **End each task with what they would do on their own next time**, so they need you less each day.
+
+**The rules**
 
 - Never work on `main`. One branch per piece of work, named `<github-username>/<short-topic>`, for example
   `your-username/shipment-booking`.
 - Every morning bring in what others merged: `git fetch && git merge origin/main`.
-- Open a pull request to `main` at least every second day. It needs both builds passing and one approval from the group; a change
-  in another module's folder also needs that group. Merge with "Create a merge commit", not "Squash".
+- Open a pull request to `main` at least every second day. It needs both builds passing and an approval from the owner of each file
+  it changes (`.github/CODEOWNERS`): the group lead for the group's module folders, Integration for everything else (shared code,
+  docs, build files, database files). GitHub asks the owners for you. Merge with "Create a merge commit", the only option offered.
 - Put the smithy task in the pull request description (`.github/pull_request_template.md`).
 
 ## Dates
