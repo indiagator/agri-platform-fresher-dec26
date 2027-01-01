@@ -4,6 +4,7 @@ dist/
 .idea/
 *.iml
 .vscode/*
+!.vscode/mcp.json
 .DS_Store
 .env
 .env.*
