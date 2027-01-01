@@ -13,3 +13,36 @@ label { display: grid; gap: 0.25rem; }
 input, button { font: inherit; padding: 0.5rem; }
 button { background: #14532d; color: #fff; border: 0; cursor: pointer; }
 [role='alert'] { color: #b91c1c; }
+select { font: inherit; padding: 0.5rem; }
+h1 { margin-bottom: 0.25rem; }
+
+/* Module pages */
+.sample-note { background: #fef9c3; border-left: 4px solid #ca8a04; padding: 0.5rem 0.75rem; margin: 0.5rem 0 1rem; }
+.subnav { display: flex; gap: 1rem; margin-bottom: 1rem; border-bottom: 1px solid #d5d5d0; }
+.subnav a { text-decoration: none; padding: 0.25rem 0; border-bottom: 2px solid transparent; }
+.subnav a.active { border-color: currentColor; }
+.filters { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: end; max-width: none; margin-bottom: 1rem; }
+table { border-collapse: collapse; width: 100%; margin-bottom: 1rem; }
+th, td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid #e5e5e0; vertical-align: top; }
+td.amount, th.amount { text-align: right; font-variant-numeric: tabular-nums; }
+dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; }
+dl.facts dt { color: #57574f; }
+dl.facts dd { margin: 0; }
+.status { font-size: 0.8rem; font-weight: 600; padding: 0.1rem 0.4rem; background: #ecfccb; color: #14532d; white-space: nowrap; }
+.steps { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.steps li { padding: 0.25rem 0.6rem; border: 1px solid #d5d5d0; color: #8a8a80; }
+.steps li.done { color: #14532d; border-color: #14532d; }
+.steps li.current { background: #14532d; color: #fff; border-color: #14532d; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; }
+.card { border: 1px solid #d5d5d0; padding: 0.75rem 1rem; }
+.card h2 { font-size: 1rem; margin: 0 0 0.5rem; text-transform: capitalize; }
+.figure { display: flex; justify-content: space-between; gap: 0.5rem; }
+
+/* Search box in the header */
+.search { position: relative; margin-left: auto; }
+.search input { width: 14rem; }
+.search-results { position: absolute; right: 0; top: 100%; z-index: 10; width: 22rem; background: #fff; border: 1px solid #d5d5d0; padding: 0.5rem 0.75rem; box-shadow: 0 4px 12px rgb(0 0 0 / 0.08); }
+.search-results h3 { font-size: 0.8rem; text-transform: uppercase; margin: 0.5rem 0 0.25rem; color: #57574f; }
+.search-results ul { list-style: none; margin: 0; padding: 0; }
+.search-results li { padding: 0.2rem 0; }
+.search-results small { display: block; color: #57574f; }
