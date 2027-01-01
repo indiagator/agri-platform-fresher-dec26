@@ -8,7 +8,7 @@ import manpower from './modules/manpower'
 import billing from './modules/billing'
 import core from './modules/core'
 import example from './modules/example'
-import integration from './modules/integration'
+import integration, { SearchBox } from './modules/integration'
 
 /** Shared file: changed only by Integration. Each module adds its own pages in modules/<name>/index.tsx. */
 const modules = [catalogue, orders, documents, logistics, machinery, manpower, billing, core, example]
@@ -17,10 +17,11 @@ export default function App() {
   return (
     <>
       <header>
-        <NavLink to="/" className="brand">Tarini</NavLink>
+        <NavLink to="/" className="brand">Agri Platform</NavLink>
         <nav aria-label="Main">
           {modules.map(m => <NavLink key={m.path} to={m.path}>{m.label}</NavLink>)}
         </nav>
+        <SearchBox />
       </header>
       <main>
         <Routes>

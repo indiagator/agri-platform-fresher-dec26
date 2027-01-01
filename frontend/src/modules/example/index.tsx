@@ -29,7 +29,7 @@ function Page() {
   return (
     <>
       <h1>Example module</h1>
-      <p>Copy this module's shape, then build your own. It will be removed before 6 January.</p>
+      <p>Copy this module's shape, then build your own. It will be removed before 11 January.</p>
       <form onSubmit={async e => { e.preventDefault(); if (await add(title, Number(rupees))) { setTitle(''); setRupees('') } }}>
         <label>Title <input value={title} onChange={e => setTitle(e.target.value)} /></label>
         <label>Price in rupees <input type="number" min="0" step="0.01" value={rupees} onChange={e => setRupees(e.target.value)} /></label>
