@@ -7,15 +7,19 @@ VS Code or any other MCP client) reads your tasks and sends your work.
 
 One connection for your whole account: it reaches this smithy and every other you are in. You sign in; there is no key to copy.
 
+**Connect before you clone.** Your first task asks your agent to clone this repository for you, so the agent needs the smithy
+before the repository is on your computer. Connect it for your whole account (not only for this folder), as below.
+
 1. Sign in at https://tech.miristan.com, then open https://tech.miristan.com/connect.
-2. Pick your agent (more on each coding agent in [agents.md](agents.md)):
+2. Pick your agent (more on each coding agent in [agents.md](agents.md)). Use a coding agent that runs on your computer: Claude or
+   ChatGPT in the browser can explain Git, but cannot clone, commit or push for you.
 
 | Your agent | What to do |
 |---|---|
-| **Claude Code** | Nothing to paste. This repository's `.mcp.json` names the `bold-builder` server. Start `claude` in this folder, approve the server, type `/mcp` and sign in with your Bold Builder account. |
+| **Claude Code** | In a terminal, run `claude mcp add --transport http --scope user bold-builder https://tech.miristan.com/api/hs/v1/mcp`. Start `claude`, type `/mcp` and sign in with your Bold Builder account. |
 | **Codex** | Add the lines below to your own `~/.codex/config.toml`, then run `codex mcp login bold-builder` and sign in. |
-| **GitHub Copilot in VS Code** | Nothing to paste. `.vscode/mcp.json` names the server. Open this folder, start `bold-builder` and sign in when the browser opens. |
-| **Cursor** | Nothing to paste. `.cursor/mcp.json` names the server. Open this folder, turn on `bold-builder` in the MCP settings and sign in. |
+| **GitHub Copilot in VS Code** | Run **MCP: Add Server** from the command palette, choose **HTTP**, paste `https://tech.miristan.com/api/hs/v1/mcp`, name it `bold-builder`, and choose **Global**. Start it and sign in when the browser opens. |
+| **Cursor** | Add `bold-builder` with the address above in Cursor's MCP settings, for all projects (your own `~/.cursor/mcp.json`). Turn it on and sign in. |
 | **Claude or ChatGPT in the browser** | Press **Connect Claude** or **Connect ChatGPT** on https://tech.miristan.com/connect. |
 | **A tool that can't sign in** | Make a key on https://tech.miristan.com/connect, under "For tools that can't sign in". It shows the settings to paste. Paste them into your own user settings, never into a file in this repository. |
 
@@ -25,6 +29,11 @@ url = "https://tech.miristan.com/api/hs/v1/mcp"
 ```
 
 Then ask: **"Call my_world, then: what are my smithy tasks?"**
+
+**After you clone: open the folder and start a new chat.** Open the cloned `agri-platform-fresher-dec26` folder in VS Code (File,
+Open Folder) and start a new chat with your agent. Only then does it read this repository's rules (`AGENTS.md`), which tell it how to
+help you, Git included. This repository also names `bold-builder` (`.mcp.json`, `.vscode/mcp.json`, `.cursor/mcp.json`): if your
+agent asks whether to use it, say yes. It is the same server you already connected.
 
 **Moving from the old smithy key?** Old keys keep working in this smithy until their date. On
 https://tech.miristan.com/connect press **Replace** beside it. The tool names are different now: your agent should call `my_world`
