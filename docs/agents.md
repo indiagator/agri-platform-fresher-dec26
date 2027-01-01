@@ -12,7 +12,7 @@ in with your Bold Builder account; there is no key or token in this repository, 
 
 | | |
 |---|---|
-| Reads | `CLAUDE.md`, which imports `AGENTS.md`. It opens a module's `AGENTS.md` when the root one tells it to |
+| Reads | `CLAUDE.md`, which imports `AGENTS.md`. Each module folder and `frontend/` has its own `CLAUDE.md` too, holding only `@AGENTS.md`: Claude Code reads it, and so that module's `AGENTS.md`, when it works on files in that folder |
 | Smithy | Nothing to paste: `.mcp.json` names the server. Start `claude` in the repository folder, approve `bold-builder`, type `/mcp` and sign in (or run `claude mcp login bold-builder`) |
 | First prompt | "Read AGENTS.md and the AGENTS.md of my module, then explain how my module fits the others." |
 
@@ -33,7 +33,7 @@ url = "https://tech.miristan.com/api/hs/v1/mcp"
 
 | | |
 |---|---|
-| Reads | `.github/copilot-instructions.md` and `AGENTS.md`, plus `.github/instructions/backend.instructions.md` or `frontend.instructions.md` for files under `backend/` or `frontend/`. A module's `AGENTS.md` loads only with the setting `chat.useNestedAgentsMdFiles`; the instructions tell it to read the file anyway |
+| Reads | `.github/copilot-instructions.md` and `AGENTS.md`, plus `.github/instructions/backend.instructions.md` or `frontend.instructions.md` for files under `backend/` or `frontend/`. A module's `AGENTS.md` loads only if you turn on the setting **`chat.useNestedAgentsMdFiles`** (experimental, off by default; it needs `chat.useAgentsMdFile`, which is on by default). Without it, the instructions tell it to read the file anyway |
 | Smithy | `.vscode/mcp.json` and `.mcp.json` name the server. Open the repository folder, start `bold-builder` when VS Code offers it (or **MCP: List Servers**), and sign in in the browser window that opens |
 | First prompt | In agent mode: "Read AGENTS.md and my module's AGENTS.md, then show me where a new web address for my module would go." |
 
