@@ -1,0 +1,46 @@
+# Who must approve a pull request (GitHub asks the owner of every file it changes; the last matching line wins).
+# Integration owns everything by default: shared code, integration, docs, build files, the workflow and database files.
+# Each group's lead owns the group's module folders; Integration is listed too, for a pull request the lead wrote.
+# Any one owner on a line may approve. See AGENTS.md, "Who owns what".
+
+*  @indiagator
+
+# Group 1: documents
+/backend/src/main/java/com/agriplatform/documents/   @mayank-chaurasiya @indiagator
+/backend/src/test/java/com/agriplatform/documents/   @mayank-chaurasiya @indiagator
+/frontend/src/modules/documents/                     @mayank-chaurasiya @indiagator
+
+# Group 2: logistics
+/backend/src/main/java/com/agriplatform/logistics/   @shreyasimran @indiagator
+/backend/src/test/java/com/agriplatform/logistics/   @shreyasimran @indiagator
+/frontend/src/modules/logistics/                     @shreyasimran @indiagator
+
+# Group 3: manpower
+/backend/src/main/java/com/agriplatform/manpower/    @neilrogers1006-afk @indiagator
+/backend/src/test/java/com/agriplatform/manpower/    @neilrogers1006-afk @indiagator
+/frontend/src/modules/manpower/                      @neilrogers1006-afk @indiagator
+
+# Group 4: orders
+/backend/src/main/java/com/agriplatform/orders/      @Aakash-Vaish @indiagator
+/backend/src/test/java/com/agriplatform/orders/      @Aakash-Vaish @indiagator
+/frontend/src/modules/orders/                        @Aakash-Vaish @indiagator
+
+# Group 5: core
+/backend/src/main/java/com/agriplatform/core/        @yuvsharm @indiagator
+/backend/src/test/java/com/agriplatform/core/        @yuvsharm @indiagator
+/frontend/src/modules/core/                          @yuvsharm @indiagator
+
+# Group 6: machinery
+/backend/src/main/java/com/agriplatform/machinery/   @1Priyanka34 @indiagator
+/backend/src/test/java/com/agriplatform/machinery/   @1Priyanka34 @indiagator
+/frontend/src/modules/machinery/                     @1Priyanka34 @indiagator
+
+# Group 7: catalogue (the lead has no GitHub username yet: Integration approves until then)
+/backend/src/main/java/com/agriplatform/catalogue/   @indiagator
+/backend/src/test/java/com/agriplatform/catalogue/   @indiagator
+/frontend/src/modules/catalogue/                     @indiagator
+
+# Group 8: billing
+/backend/src/main/java/com/agriplatform/billing/     @Kashid-hub @indiagator
+/backend/src/test/java/com/agriplatform/billing/     @Kashid-hub @indiagator
+/frontend/src/modules/billing/                       @Kashid-hub @indiagator

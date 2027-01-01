@@ -38,9 +38,11 @@ break anyone. After it is merged, delete the branch and start the next topic fro
 ## A pull request needs
 
 - both builds passing (GitHub checks this; the merge button stays grey until they do)
-- a review from another member of your group
-- an approval from the other group, if you touched their module's folder
-- Integration's approval, if you touched a shared file or a contract (`docs/contracts.md` section 9)
+- an approval from the owner of each file it changes, as `.github/CODEOWNERS` lists them; GitHub asks them for you:
+  - your group lead, for your module's folders (if the lead wrote the pull request, Integration approves)
+  - the other group's lead, if you touched their module's folder
+  - Integration, for a shared file, a contract, the docs, the build files or a database file (`docs/contracts.md` section 9)
+- ask a groupmate to read it too: a second pair of eyes catches what the owner misses
 - the smithy task it belongs to, in its description
 
 Any member may merge once these are met.
