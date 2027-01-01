@@ -19,6 +19,10 @@ draft 7 of `shared-data-model.md`. That page says who owns what and the rules; t
   minus refunds, and `InvoicePaid` is not taken back after a refund; the sample machine rental and job pay are in RUB.
 - Follow-up 1: `BAD_VALUE` and `BAD_BODY` are in the error list; `regionsServed` is a list of texts; `X-Sample-User` is sample mode only
   (3.10); the frontend's file helpers (section 4); the Swagger page (section 8).
+- Follow-up 2, the Integration decisions D1–D7 of 1 January (in the smithy, on the "Shared data model and API rules" task):
+  `ShipmentCharged` is sent whenever a shipment's freight is set or changes (3.5); step values `DELAYED` and `DELIVERY_FAILED`, and one
+  address per step (3.5, section 6); Logistics sends the shipped and delivered notices, Orders does not (3.3, 3.5); no code in a
+  notification (3.5); a refund can move an invoice back from `PAID` (3.8).
 
 **Find your part:** everyone reads sections 1, 2, 6 and 9. Then your module's part of section 3. If you upload files, section 4.
 
@@ -338,6 +342,9 @@ outside a transaction fails at once.
 **Confirming.** Orders saves the order as `CONFIRMED` (and flushes) **before** it sends `OrderConfirmed`, so a listener that calls
 `lockConfirmed` in the same transaction sees `CONFIRMED`.
 
+**Notices.** `markShipped` and `markDelivered` send no notification: Logistics tells both companies (3.5). Orders still sends its own
+notices for enquiries, quotes, placing, confirming, cancelling and paid.
+
 ```java
 package com.agriplatform.orders.api;
 
@@ -421,8 +428,9 @@ import com.agriplatform.shared.CurrencyCode;
 import java.util.UUID;
 
 /**
- * Sent by Logistics when a shipment with a freight charge is booked, in the order's currency. Billing hears it in the same
- * transaction. An amount of 0 takes the shipment's charge off again.
+ * Sent by Logistics whenever a shipment's freight is set or changes (booked with a charge, carrier chosen or changed, price worked out
+ * again), with the full new amount, in the order's currency. Billing hears it in the same transaction. An amount of 0 takes the
+ * shipment's charge off again: send it when a shipment with a charge is cancelled by hand.
  */
 public record ShipmentCharged(UUID orderId, UUID shipmentId, long amountMinor, CurrencyCode currency) {}
 ```
@@ -430,6 +438,14 @@ public record ShipmentCharged(UUID orderId, UUID shipmentId, long amountMinor, C
 - **Booking** happens in one transaction: `OrderSteps.lockConfirmed`, save the shipment, send `ShipmentCharged` if there is a charge. If Billing
   refuses (`INVOICE_ALREADY_ISSUED`, `CURRENCY_MISMATCH`), the whole booking is undone and the person sees Billing's message.
 - **Booking by itself** when it hears `OrderConfirmed` is allowed. It runs in the confirm's transaction, so a failed booking undoes the confirm.
+- **Freight set later.** A booking without a carrier has no charge and sends nothing. When the freight is set or changes later, Logistics
+  sends `ShipmentCharged` with the new amount in the same transaction; if Billing refuses (the invoice is `ISSUED`), the change is undone.
+- **Steps.** A step's `status` is one of the shipment statuses, or `DELAYED` or `DELIVERY_FAILED`, which leave the shipment's status as it
+  was. The shipment's own status list does not change. Other modules' pages show a step's `status` as text.
+- **Notices.** Logistics tells both companies when the shipment is picked up (the order is `SHIPPED`) and delivered; Orders does not. When
+  Logistics cancels a shipment because it heard `OrderCancelled`, it sends no notice: Orders has already told both companies.
+- **No codes in notifications.** A one-time code (such as a delivery code) is never put in a notification. If one is used, the buyer
+  shows it on the shipment page, it is made fresh and shown once, and only its hash is stored.
 - **Complaints** are Logistics' own (tables, a photo through `FileStore`). The seller company's `STAFF` or `OWNER` handle them; there is no new role.
 - Carriers, freight rates, complaints and delivery groups are Logistics' own tables, in its spec (section 9).
 
@@ -540,7 +556,8 @@ Billing sends `InvoicePaid` (declared in `orders.api`). It hears `OrderCancelled
   - a currency that is not the order's: 409 `CURRENCY_MISMATCH`;
   - hearing the same charge twice changes nothing.
 - **Payments** never add up to more than the total (409 `PAYMENT_TOO_LARGE`). Payment status is worked out from payments less refunds.
-  When it first becomes `PAID`, Billing sends `InvoicePaid`, once; a later refund does not take it back.
+  When it first becomes `PAID`, Billing sends `InvoicePaid`, once; a later refund does not take it back. So a refund can move the invoice
+  back to `PART_PAID` or `UNPAID`, while the order keeps its `paid_on` and `InvoicePaid` is never sent again.
 - **Refunds** are Billing's own table (section 9), full amount only. The buyer asks; the seller approves and records it. Each refund
   points to one invoice and one payment and returns that payment in full. There is no separate return-credit record.
 - **A company's statement** (as buyer): balance = issued invoices − payments + refunds. For Metro Fresh Traders in the sample:
@@ -670,7 +687,8 @@ machines and products, and their own profile. Someone else's record answers 404.
 - Documents: `POST /documents/trade-documents/{id}/file` (the file), `/documents/trade-documents/{id}/accept`, `/documents/trade-documents/{id}/reject`
   with `{ "reason" }`.
 - Logistics: `POST /logistics/shipments` with `{ "orderId", "pickupOn", "deliverBy", "weightKg" }`; `POST /logistics/shipments/{id}/steps`
-  with `{ "status", "place", "note" }`.
+  with `{ "status", "place", "note" }`, or one address per step (such as `/logistics/shipments/{id}/pick-up`), as Logistics chooses: no
+  other module calls them.
 - Machinery: `POST /machinery/machines/{id}/bookings` with `{ "startsOn", "endsOn" }`; `/machinery/bookings/{id}/accept`, `/decline`, `/cancel`.
 - Billing: `POST /billing/invoices` with `{ "orderId" }` (drafts it), `/billing/invoices/{id}/issue`, `/billing/invoices/{id}/payments` with
   `{ "amountMinor", "paidOn", "method", "reference" }`.
