@@ -8,8 +8,8 @@ export interface Product {
   quantityAvailable: number; priceMinor: number; currency: string; status: 'ACTIVE' | 'HIDDEN'
 }
 
-/** GET /catalogue/sellers/{companyId}. The contract does not fix regionsServed's shape: a list, or one text. */
-export interface SellerProfile { companyId: string; about: string; regionsServed: string[] | string }
+/** GET /catalogue/sellers/{companyId}. `regionsServed` is a list of texts (docs/contracts.md, section 6). */
+export interface SellerProfile { companyId: string; about: string; regionsServed: string[] }
 
 /** The part of Core's CompanyView this module shows. */
 export interface CompanyName { id: string; name: string }

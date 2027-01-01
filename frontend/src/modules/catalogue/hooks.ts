@@ -29,6 +29,5 @@ export const useSeller = (companyId: string | undefined) =>
   useLoad(async () => {
     if (!companyId) return undefined
     const [profile, company] = await Promise.all([catalogueApi.seller(companyId), catalogueApi.company(companyId)])
-    const regions = Array.isArray(profile.regionsServed) ? profile.regionsServed.join(', ') : profile.regionsServed
-    return { name: company.name, about: profile.about, regions }
+    return { name: company.name, about: profile.about, regions: profile.regionsServed.join(', ') }
   }, [companyId])
