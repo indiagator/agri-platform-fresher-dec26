@@ -8,12 +8,14 @@ VS Code or any other MCP client) reads your tasks and sends your work.
 One connection for your whole account: it reaches this smithy and every other you are in. You sign in; there is no key to copy.
 
 1. Sign in at https://tech.miristan.com, then open https://tech.miristan.com/connect.
-2. Pick your agent:
+2. Pick your agent (more on each coding agent in [agents.md](agents.md)):
 
 | Your agent | What to do |
 |---|---|
 | **Claude Code** | Nothing to paste. This repository's `.mcp.json` names the `bold-builder` server. Start `claude` in this folder, approve the server, type `/mcp` and sign in with your Bold Builder account. |
-| **Codex** | Add the lines below to `~/.codex/config.toml`, start Codex and sign in when it asks. |
+| **Codex** | Add the lines below to your own `~/.codex/config.toml`, then run `codex mcp login bold-builder` and sign in. |
+| **GitHub Copilot in VS Code** | Nothing to paste. `.vscode/mcp.json` names the server. Open this folder, start `bold-builder` and sign in when the browser opens. |
+| **Cursor** | Nothing to paste. `.cursor/mcp.json` names the server. Open this folder, turn on `bold-builder` in the MCP settings and sign in. |
 | **Claude or ChatGPT in the browser** | Press **Connect Claude** or **Connect ChatGPT** on https://tech.miristan.com/connect. |
 | **A tool that can't sign in** | Make a key on https://tech.miristan.com/connect, under "For tools that can't sign in". It shows the settings to paste. Paste them into your own user settings, never into a file in this repository. |
 

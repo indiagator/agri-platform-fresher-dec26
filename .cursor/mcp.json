@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "bold-builder": {
+      "url": "https://tech.miristan.com/api/hs/v1/mcp"
+    }
+  }
+}
