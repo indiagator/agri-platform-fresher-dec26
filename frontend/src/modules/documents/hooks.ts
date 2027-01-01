@@ -1,0 +1,35 @@
+import { useEffect, useState } from 'react'
+import { documentsApi } from './api'
+
+/** What a page gets from a loading hook: nothing yet (loading), the data, or an error message. */
+export interface Loaded<T> { data?: T; error?: string }
+
+/** Calls `load` when the page opens and again when any of `inputs` changes; an older answer never overwrites a newer one. */
+function useLoad<T>(load: () => Promise<T>, inputs: unknown[]): Loaded<T> {
+  const [state, setState] = useState<Loaded<T>>({})
+  useEffect(() => {
+    let current = true
+    setState({})
+    load().then(
+      data => { if (current) setState({ data }) },
+      (e: Error) => { if (current) setState({ error: e.message }) },
+    )
+    return () => { current = false }
+  }, inputs)
+  return state
+}
+
+export const useDocuments = (orderId: string, status: string) =>
+  useLoad(() => documentsApi.documents(orderId, status).then(page => page.items), [orderId, status])
+
+export const useDocument = (id: string) => useLoad(() => documentsApi.document(id), [id])
+
+export const useDocumentTypes = () => useLoad(() => documentsApi.types().then(page => page.items), [])
+
+export const useOrders = () => useLoad(() => documentsApi.orders().then(page => page.items), [])
+
+/** Of a checklist: how many papers are done (ACCEPTED) and how many still need something. */
+export function progress(documents: { status: string }[]) {
+  const accepted = documents.filter(d => d.status === 'ACCEPTED').length
+  return { accepted, open: documents.length - accepted }
+}
