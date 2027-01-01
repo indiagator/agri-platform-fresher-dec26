@@ -24,6 +24,26 @@ export const useDocuments = (orderId: string, status: string) =>
 
 export const useDocument = (id: string) => useLoad(() => documentsApi.document(id), [id])
 
+/**
+ * The document's file as an address a link can open, fetched with the sign-in token (a plain link cannot carry it).
+ * Nothing is fetched while `hasFile` is false. The address is freed when the page closes or the document changes.
+ */
+export function useDocumentFile(id: string, hasFile: boolean): Loaded<string> {
+  const [state, setState] = useState<Loaded<string>>({})
+  useEffect(() => {
+    setState({})
+    if (!hasFile) return
+    let current = true
+    let url: string | undefined
+    documentsApi.fileUrl(id).then(
+      made => { if (current) { url = made; setState({ data: made }) } else URL.revokeObjectURL(made) },
+      (e: Error) => { if (current) setState({ error: e.message }) },
+    )
+    return () => { current = false; if (url) URL.revokeObjectURL(url) }
+  }, [id, hasFile])
+  return state
+}
+
 export const useDocumentTypes = () => useLoad(() => documentsApi.types().then(page => page.items), [])
 
 export const useOrders = () => useLoad(() => documentsApi.orders().then(page => page.items), [])

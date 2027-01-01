@@ -7,6 +7,7 @@ import com.agriplatform.shared.ApiException;
 import com.agriplatform.shared.PageResponse;
 import org.springframework.stereotype.Component;
 
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -90,6 +91,24 @@ class SampleTradeDocuments implements TradeDocuments {
     DocumentView get(UUID id) {
         return ALL.stream().filter(d -> d.id().equals(id) && mine(d)).findFirst().orElseThrow(() -> ApiException.notFound("Trade document"));
     }
+
+    /**
+     * {@code GET /trade-documents/{id}/file}: the same tiny placeholder PDF for every sample document that has a file, under its
+     * own file name. 404 while MISSING, and for someone else's document. The real one opens the file through {@code FileStore}.
+     */
+    SampleFile file(UUID id) {
+        String name = get(id).fileName();
+        if (name == null) throw ApiException.notFound("File");
+        return new SampleFile(name, PLACEHOLDER_PDF);
+    }
+
+    record SampleFile(String fileName, byte[] content) {}
+
+    /** One blank page: the smallest PDF most viewers open. */
+    static final byte[] PLACEHOLDER_PDF = ("%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n"
+            + "2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n"
+            + "3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]>>endobj\n"
+            + "trailer<</Root 1 0 R>>\n%%EOF\n").getBytes(StandardCharsets.US_ASCII);
 
     PageResponse<DocumentTypeView> types(int page, int size) {
         return PageResponse.fromList(TYPES, page, size);

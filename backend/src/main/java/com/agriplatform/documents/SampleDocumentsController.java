@@ -4,6 +4,10 @@ import com.agriplatform.documents.SampleTradeDocuments.DocumentTypeView;
 import com.agriplatform.documents.api.TradeDocuments.DocumentView;
 import com.agriplatform.documents.api.TradeDocuments.Status;
 import com.agriplatform.shared.PageResponse;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -39,5 +43,15 @@ class SampleDocumentsController {
     @GetMapping("/trade-documents/{id}")
     DocumentView get(@PathVariable UUID id) {
         return documents.get(id);
+    }
+
+    /** The document's file (docs/contracts.md, section 4). Sample: a placeholder PDF under the document's own file name. */
+    @GetMapping("/trade-documents/{id}/file")
+    ResponseEntity<byte[]> file(@PathVariable UUID id) {
+        SampleTradeDocuments.SampleFile file = documents.file(id);
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_PDF)
+                .header(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.inline().filename(file.fileName()).build().toString())
+                .body(file.content());
     }
 }

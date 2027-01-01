@@ -5,7 +5,10 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.web.servlet.MockMvc;
 
+import static org.hamcrest.Matchers.containsString;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -29,5 +32,24 @@ class SampleDocumentsWebTest {
         web.perform(get("/api/v1/documents/document-types"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.items[0].code").value("PACKING_LIST"))
                 .andExpect(jsonPath("$.total").value(5));
+    }
+
+    @Test
+    void anUploadedDocumentsFile_opensAsPdf() throws Exception {
+        // ORD-000002's packing list (UPLOADED), seen by the buyer's chosen company
+        web.perform(get("/api/v1/documents/trade-documents/00000001-0000-4000-8000-000000000206/file")
+                        .header("X-Company-Id", "00000005-0000-4000-8000-000000000201"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentType("application/pdf"))
+                .andExpect(header().string("Content-Disposition", containsString("packing-list-ORD-000002.pdf")));
+    }
+
+    @Test
+    void aMissingDocumentsFile_isNotFound() throws Exception {
+        // ORD-000002's certificate of origin (MISSING)
+        web.perform(get("/api/v1/documents/trade-documents/00000001-0000-4000-8000-000000000207/file")
+                        .header("X-Company-Id", "00000005-0000-4000-8000-000000000201"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.error").value("NOT_FOUND"));
     }
 }
