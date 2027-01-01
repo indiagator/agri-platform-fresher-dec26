@@ -13,7 +13,7 @@ in with your Bold Builder account; there is no key or token in this repository, 
 | | |
 |---|---|
 | Reads | `CLAUDE.md`, which imports `AGENTS.md`. Each module folder and `frontend/` has its own `CLAUDE.md` too, holding only `@AGENTS.md`: Claude Code reads it, and so that module's `AGENTS.md`, when it works on files in that folder |
-| Smithy | Nothing to paste: `.mcp.json` names the server. Start `claude` in the repository folder, approve `bold-builder`, type `/mcp` and sign in (or run `claude mcp login bold-builder`) |
+| Smithy | Before you clone, connect it for your whole account: `claude mcp add --transport http --scope user bold-builder https://tech.miristan.com/api/hs/v1/mcp`, then `/mcp` and sign in ([smithy.md](smithy.md)). After cloning, the repository's `.mcp.json` names the same server: approve it if asked |
 | First prompt | "Read AGENTS.md and the AGENTS.md of my module, then explain how my module fits the others." |
 
 ## OpenAI Codex (CLI, IDE extension or app)
@@ -34,7 +34,7 @@ url = "https://tech.miristan.com/api/hs/v1/mcp"
 | | |
 |---|---|
 | Reads | `.github/copilot-instructions.md` and `AGENTS.md`, plus `.github/instructions/backend.instructions.md` or `frontend.instructions.md` for files under `backend/` or `frontend/`. A module's `AGENTS.md` loads only if you turn on the setting **`chat.useNestedAgentsMdFiles`** (experimental, off by default; it needs `chat.useAgentsMdFile`, which is on by default). Without it, the instructions tell it to read the file anyway |
-| Smithy | `.vscode/mcp.json` and `.mcp.json` name the server. Open the repository folder, start `bold-builder` when VS Code offers it (or **MCP: List Servers**), and sign in in the browser window that opens |
+| Smithy | Before you clone, connect it for your whole account: **MCP: Add Server**, **HTTP**, the address above, name `bold-builder`, **Global** ([smithy.md](smithy.md)). Sign in in the browser window that opens. After cloning, `.vscode/mcp.json` names the same server |
 | First prompt | In agent mode: "Read AGENTS.md and my module's AGENTS.md, then show me where a new web address for my module would go." |
 
 ## Cursor
@@ -42,7 +42,7 @@ url = "https://tech.miristan.com/api/hs/v1/mcp"
 | | |
 |---|---|
 | Reads | `.cursor/rules/agri-platform.mdc` (always on), which points to `AGENTS.md`. Cursor also reads `AGENTS.md` at the root and in sub-folders |
-| Smithy | `.cursor/mcp.json` names the server. Open the repository folder, turn on `bold-builder` under the MCP settings and sign in when it asks |
+| Smithy | Before you clone, add `bold-builder` with the address above in the MCP settings for all projects (your own `~/.cursor/mcp.json`), turn it on and sign in ([smithy.md](smithy.md)). After cloning, `.cursor/mcp.json` names the same server |
 | First prompt | "Call my_world, then: what is new for me in the smithy?" |
 
 ## Any other agent
