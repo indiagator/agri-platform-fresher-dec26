@@ -16,3 +16,9 @@ spring:
   flyway:
     # Branches merge in any order, so a file with an earlier date may arrive after a later one.
     out-of-order: true
+
+app:
+  # Each module's sample-row loader adds its rows at start when this is true (docs/contracts.md, section 7). Off in tests.
+  sample-data: true
+  # Uploaded files (FileStore), outside git.
+  files-dir: files

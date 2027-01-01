@@ -3,12 +3,17 @@ package com.agriplatform.shared;
 import java.util.List;
 import java.util.UUID;
 
-/** Each module except core implements this as a Spring bean; Integration's search box asks them all. */
+/**
+ * Every module, Core included, has one Spring bean of this; Integration's search box asks them all (docs/contracts.md, section 2).
+ */
 public interface SearchProvider {
 
-    /** Only what the signed-in person may open, at most {@code limit} hits. */
+    /** The module's name, as in its web addresses: "core", "catalogue", "orders", ... */
+    String module();
+
+    /** Only what the signed-in person may open, best first, at most {@code limit} hits. Blank text answers nothing. */
     List<Hit> search(String text, int limit);
 
-    /** @param link the page in the React app, for example {@code /orders/123} */
+    /** @param link the page in the React app, for example /orders/orders/{id} */
     record Hit(String type, UUID id, String title, String subtitle, String link) {}
 }

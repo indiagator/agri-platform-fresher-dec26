@@ -43,8 +43,14 @@ class NoteService implements Notes, SearchProvider {
     }
 
     @Override
+    public String module() {
+        return "example";
+    }
+
+    @Override
     @Transactional(readOnly = true)
     public List<Hit> search(String text, int limit) {
+        if (text == null || text.isBlank()) return List.of();
         return notes.findByDeletedFalseAndTitleContainingIgnoreCase(text, PageResponse.newestFirst(0, limit)).stream()
                 .map(n -> new Hit("NOTE", n.getId(), n.getTitle(), "Example note", "/example")).toList();
     }

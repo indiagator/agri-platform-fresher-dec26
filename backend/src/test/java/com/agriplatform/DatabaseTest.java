@@ -12,7 +12,7 @@ import java.lang.annotation.Target;
 /** Put this on a test that needs the whole application and a real PostgreSQL. Docker must be running. */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
-@SpringBootTest
+@SpringBootTest(properties = {"app.sample-data=false", "app.files-dir=target/test-files"})
 @AutoConfigureMockMvc
 @Import(TestDatabase.class)
 public @interface DatabaseTest {}

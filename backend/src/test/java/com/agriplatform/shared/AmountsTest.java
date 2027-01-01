@@ -17,12 +17,16 @@ class AmountsTest {
         assertThat(order1).isEqualTo(1_250_000);
         assertThat(order2).isEqualTo(3_200_000);
 
+        // INV-000001: the peas and 50,000 of freight, then 5% tax on that subtotal, once.
         BigDecimal tax = new BigDecimal("5.00");
-        assertThat(Amounts.percent(order1, tax)).isEqualTo(62_500);
-        assertThat(Amounts.percent(order2, tax)).isEqualTo(160_000);
-        assertThat(order1 + Amounts.percent(order1, tax)).isEqualTo(1_312_500);
+        long subtotal = order1 + Amounts.times(50_000, BigDecimal.ONE);
+        assertThat(subtotal).isEqualTo(1_300_000);
+        assertThat(Amounts.percent(subtotal, tax)).isEqualTo(65_000);
+        assertThat(subtotal + Amounts.percent(subtotal, tax)).isEqualTo(1_365_000);
+        assertThat(1_365_000 - 500_000 + 0).isEqualTo(865_000);
+
+        // ORD-000002, if it were invoiced with no freight.
         assertThat(order2 + Amounts.percent(order2, tax)).isEqualTo(3_360_000);
-        assertThat(1_312_500 - 500_000).isEqualTo(812_500);
     }
 
     @Test

@@ -14,6 +14,9 @@ public class ApiException extends RuntimeException {
         this.error = error;
     }
 
+    /** One of the shared codes, with its agreed status: {@code throw ApiException.of(ErrorCode.INVOICE_ALREADY_ISSUED, "...")}. */
+    public static ApiException of(ErrorCode code, String message) { return new ApiException(code.status(), code.name(), message); }
+
     public static ApiException badRequest(String error, String message) { return new ApiException(HttpStatus.BAD_REQUEST, error, message); }
     public static ApiException forbidden(String message) { return new ApiException(HttpStatus.FORBIDDEN, "FORBIDDEN", message); }
     public static ApiException notFound(String what) { return new ApiException(HttpStatus.NOT_FOUND, "NOT_FOUND", what + " not found"); }

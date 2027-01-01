@@ -14,7 +14,7 @@ import java.util.UUID;
 public abstract class BaseRecord {
 
     @Id
-    private UUID id = UUID.randomUUID();
+    private UUID id;
 
     @Column(name = "is_deleted", nullable = false)
     private boolean deleted;
@@ -24,6 +24,16 @@ public abstract class BaseRecord {
 
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
+
+    /** A new record with a new id. */
+    protected BaseRecord() {
+        this(UUID.randomUUID());
+    }
+
+    /** A new record with a fixed id, for sample rows (docs/contracts.md, section 7). */
+    protected BaseRecord(UUID id) {
+        this.id = id;
+    }
 
     @PrePersist
     void onCreate() {
