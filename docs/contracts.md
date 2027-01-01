@@ -14,6 +14,11 @@ draft 7 of `shared-data-model.md`. That page says who owns what and the rules; t
 - `INVOICE_ISSUED` is now `INVOICE_ALREADY_ISSUED`; new code `CURRENCY_MISMATCH` (section 6).
 - Web addresses and sample records for every module, so every screen shows something (sections 6 and 7).
 - What a group decides on its own, and what needs Integration's yes (section 9).
+- **Confirmed by Integration** (1 January 2027), as written in 3.8 and section 7: tax is 5% worked out once on the invoice subtotal, freight
+  included; one freight line per order, replaced by a later `ShipmentCharged` (an amount of 0 removes it); payment status counts payments
+  minus refunds, and `InvoicePaid` is not taken back after a refund; the sample machine rental and job pay are in RUB.
+- Follow-up 1: `BAD_VALUE` and `BAD_BODY` are in the error list; `regionsServed` is a list of texts; `X-Sample-User` is sample mode only
+  (3.10); the frontend's file helpers (section 4); the Swagger page (section 8).
 
 **Find your part:** everyone reads sections 1, 2, 6 and 9. Then your module's part of section 3. If you upload files, section 4.
 
@@ -569,7 +574,8 @@ Billing sends `InvoicePaid` (declared in `orders.api`). It hears `OrderCancelled
 
 Each sample class sits inside its module (for example `core/SampleCurrentUser.java`), not in `api/`. **Delete it in the same pull request that
 adds the real one**, or the application finds two and does not start. With no `X-Company-Id`, `companyId()` answers `COMPANY_REQUIRED`, as the
-real one will. `X-Sample-User` exists only in the sample class and goes with it. The sample companies' states and pincodes and the products'
+real one will. `X-Sample-User` exists only in the sample class and goes with it: it is honoured only in sample mode, by the sample
+`CurrentUser`, and never once real sign-in is merged. The sample companies' states and pincodes and the products'
 category (`Pulses`) and grade (`A`) are invented to fill the records.
 
 ## 4. Files (Documents, Catalogue, Machinery, Logistics)
@@ -598,6 +604,10 @@ public interface FileStore {
   (`file_name`), never used as a path.
 - **Send** as `multipart/form-data`, in a part called `file`. It is the one kind of request that is not JSON.
 - **Read** through your own module's address, such as `GET /api/v1/documents/trade-documents/{id}/file`, after you have checked that the person may see it.
+- **In the frontend**, `shared/api.ts` has the three file calls, with the token and the chosen company: `upload(path, file)` sends the
+  `file` part and answers the JSON (it refuses over 5 MB or another type before sending); `download(path)` answers a `Blob`;
+  `objectUrl(path)` answers an address for `<img src>` or a link, which the caller frees with `URL.revokeObjectURL`. A plain link or
+  `<img src="/api/v1/...">` cannot carry the token, so never use one for a file.
 
 ## 5. Sign-in
 
@@ -631,7 +641,7 @@ table adds. A module may add fields to its answers; it may not remove these.
 | `GET /core/companies?q=`, `GET /core/companies/{id}` | Core | `CompanyView` | everyone, to show a company's name |
 | `GET /core/notifications` | Core | `{ id, title, body, link, readAt, createdAt }` | the menu |
 | `GET /catalogue/products?q=&category=&companyId=`, `GET /catalogue/products/{id}` | Catalogue | `ProductView` | Orders, for a new enquiry |
-| `GET /catalogue/sellers/{companyId}` | Catalogue | `{ companyId, about, regionsServed }` | the product page |
+| `GET /catalogue/sellers/{companyId}` | Catalogue | `{ companyId, about, regionsServed }`; `regionsServed` is a list of texts (`List<String>` in Java, `string[]` in JSON) | the product page |
 | `GET /orders/enquiries?status=`, `GET /orders/enquiries/{id}` | Orders | `{ id, productId, productName, buyerCompanyId, sellerCompanyId, quantity, unit, message, status, createdAt }` | Orders' own pages |
 | `POST /orders/enquiries` with `{ "productId", "quantity", "unit", "message" }` | Orders | the enquiry | Catalogue's "Ask for a price" button |
 | `GET /orders/orders?status=`, `GET /orders/orders/{id}` | Orders | `OrderView` | Documents, Logistics, Billing |
@@ -676,6 +686,8 @@ machines and products, and their own profile. Someone else's record answers 404.
 | Code | Status | When |
 |---|---|---|
 | `VALIDATION_ERROR` | 400 | A field is missing or wrong |
+| `BAD_VALUE` | 400 | A value in the address or a filter cannot be read, such as an id that is not a UUID or an unknown status |
+| `BAD_BODY` | 400 | The request body cannot be read: not JSON, or a field of the wrong type |
 | `COMPANY_REQUIRED` | 400 | The call needs `X-Company-Id` |
 | `UNIT_MISMATCH` | 400 | The unit is not the product's unit |
 | `FILE_TYPE`, `FILE_TOO_LARGE` | 400 | A file that is not PDF, PNG or JPEG, or is over 5 MB |
@@ -796,7 +808,8 @@ Group 1's choice; one small PDF saved through `FileStore` at start is enough.
 | Money is a `long`; no `float` or `double` anywhere | with this page |
 | Every module except Integration has a `SearchProvider` and a `SummaryProvider` | sample ones now; real ones by Fri 8 January |
 
-The application also shows its real web addresses on a page, `/swagger-ui.html`, made from the code. Look there before asking another group.
+The application also shows its real web addresses on a page, http://localhost:8090/swagger-ui.html (springdoc), made from the code;
+the same as JSON at http://localhost:8090/v3/api-docs. Look there before asking another group.
 
 ## 9. Changing a contract
 

@@ -9,6 +9,8 @@ Read the root `AGENTS.md` first. This file adds only what is particular to the f
 - **Components render. Hooks fetch and transform. Pages put components and hooks together.** No business rules in a component.
 - **Every call to the backend goes through `api()` in `src/shared/api.ts`**, from a hook. Never call `fetch` or any other HTTP
   client from a page or component. `api.ts` adds the sign-in token and the chosen company, and handles errors and sign-in once.
+- **Files** go through `upload()`, `download()` and `objectUrl()` in the same file (docs/contracts.md, section 4); a plain link
+  or `<img src="/api/v1/...">` cannot carry the token.
 - **Paths:** `api('/<module>/...')`; `api.ts` adds `/api/v1`. Lists come back as `Paged<T>`.
 - **Money** arrives as whole paise; show it with `money()` from `src/shared/api.ts`. Times arrive in UTC; show them in IST.
 - **Shared files are Integration's:** `src/shared/*`, `src/App.tsx`, `src/main.tsx`, `src/styles.css`, `package.json`,

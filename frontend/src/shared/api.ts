@@ -71,12 +71,57 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
     body: init.body === undefined ? undefined : JSON.stringify(init.body),
   })
   if (response.status === 204) return undefined as T
+  if (!response.ok) throw await failure(response, path)
+  return (await response.json().catch(() => null)) as T
+}
+
+/** Turns a failed answer into an ApiError; a 401 opens the sign-in page (except for login and register). */
+async function failure(response: Response, path: string): Promise<ApiError> {
   const data = await response.json().catch(() => null)
-  if (!response.ok) {
-    if (response.status === 401 && !SIGN_IN_CALLS.includes(path)) toSignIn()
-    throw new ApiError(response.status, data?.error ?? 'UNKNOWN', data?.message ?? 'Something went wrong. Try again.')
-  }
-  return data as T
+  if (response.status === 401 && !SIGN_IN_CALLS.includes(path)) toSignIn()
+  return new ApiError(response.status, data?.error ?? 'UNKNOWN', data?.message ?? 'Something went wrong. Try again.')
+}
+
+/** The largest file the backend takes (docs/contracts.md, section 4). */
+export const MAX_FILE_BYTES = 5 * 1024 * 1024
+
+/** The file types the backend takes (docs/contracts.md, section 4); for `<input type="file" accept=...>`. */
+export const FILE_TYPES = ['application/pdf', 'image/png', 'image/jpeg']
+
+/**
+ * Sends one file to a module's file address, such as upload('/documents/trade-documents/{id}/file', file), as
+ * multipart/form-data in a part called `file` (docs/contracts.md, section 4), with the token and the chosen company.
+ * Answers the backend's JSON answer. A file over 5 MB or of another type is refused here, with the backend's own codes
+ * (400 FILE_TOO_LARGE or FILE_TYPE), before it is sent.
+ */
+export async function upload<T>(path: string, file: File): Promise<T> {
+  if (file.size > MAX_FILE_BYTES) throw new ApiError(400, 'FILE_TOO_LARGE', 'At most 5 MB')
+  if (!FILE_TYPES.includes(file.type)) throw new ApiError(400, 'FILE_TYPE', 'Only PDF, PNG and JPEG files')
+  const body = new FormData()
+  body.append('file', file)
+  // No Content-Type here: the browser sets multipart/form-data with its boundary.
+  const response = await fetch(`/api/v1${path}`, { method: 'POST', headers: headers(false), body })
+  if (!response.ok) throw await failure(response, path)
+  if (response.status === 204) return undefined as T
+  return (await response.json()) as T
+}
+
+/**
+ * Fetches a file from a module's file address, such as download('/documents/trade-documents/{id}/file'), with the token and
+ * the chosen company. A plain link cannot carry the token, so files are always fetched through here.
+ */
+export async function download(path: string): Promise<Blob> {
+  const response = await fetch(`/api/v1${path}`, { headers: headers(false) })
+  if (!response.ok) throw await failure(response, path)
+  return response.blob()
+}
+
+/**
+ * A file as an address for `<img src>` or a link's `href` (download(), then URL.createObjectURL). The caller frees it with
+ * URL.revokeObjectURL when the page no longer shows it, usually in the cleanup of the useEffect that asked for it.
+ */
+export async function objectUrl(path: string): Promise<string> {
+  return URL.createObjectURL(await download(path))
 }
 
 /** Paise to rupees (or kopecks to roubles), for display only. */
