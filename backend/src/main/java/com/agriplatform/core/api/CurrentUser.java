@@ -11,7 +11,7 @@ public interface CurrentUser {
 
     String fullName();
 
-    /** Empty for a worker, who belongs to no company. */
+    /** Empty for a worker or a platform admin, who belong to no company. */
     List<Membership> companies();
 
     /** 400 COMPANY_REQUIRED when the request names no company; 403 when the person does not belong to it. */
@@ -19,6 +19,12 @@ public interface CurrentUser {
 
     /** 403 when the person's role in the chosen company is below this one. */
     void require(Role atLeast);
+
+    /** True for a platform admin (users.platform_admin). It is not a company role. */
+    boolean platformAdmin();
+
+    /** 403 FORBIDDEN unless the person is a platform admin. Use it only on read-only audit addresses. */
+    void requirePlatformAdmin();
 
     record Membership(UUID companyId, String companyName, Role role) {}
 }
