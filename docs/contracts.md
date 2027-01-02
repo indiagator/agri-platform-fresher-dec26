@@ -414,7 +414,10 @@ public interface Shipments {
 
     enum Status { BOOKED, PICKED_UP, IN_TRANSIT, AT_CUSTOMS, DELIVERED, CANCELLED }
 
-    /** @param freightMinor 0 when there is no charge; @param currency always the order's currency */
+    /**
+     * @param pickupOn null until known, as after an automatic booking; @param deliverBy null until a carrier and a pick-up date are set
+     * @param freightMinor 0 when there is no charge; @param currency always the order's currency
+     */
     record ShipmentView(UUID id, UUID orderId, Status status, String pickupCity, String pickupCountry, String deliveryCity,
                         String deliveryCountry, LocalDate pickupOn, LocalDate deliverBy, BigDecimal weightKg,
                         long freightMinor, CurrencyCode currency) {}
@@ -438,6 +441,9 @@ public record ShipmentCharged(UUID orderId, UUID shipmentId, long amountMinor, C
 - **Booking** happens in one transaction: `OrderSteps.lockConfirmed`, save the shipment, send `ShipmentCharged` if there is a charge. If Billing
   refuses (`INVOICE_ALREADY_ISSUED`, `CURRENCY_MISMATCH`), the whole booking is undone and the person sees Billing's message.
 - **Booking by itself** when it hears `OrderConfirmed` is allowed. It runs in the confirm's transaction, so a failed booking undoes the confirm.
+- **Dates not known yet.** `pickupOn` and `deliverBy` are `null` until they are known; the manual booking call may leave `deliverBy` empty.
+  Once a carrier and a pick-up date are set, `deliverBy` is the pick-up date plus the rate's delivery days. A page must check for `null`
+  before it formats either date.
 - **Freight set later.** A booking without a carrier has no charge and sends nothing. When the freight is set or changes later, Logistics
   sends `ShipmentCharged` with the new amount in the same transaction; if Billing refuses (the invoice is `ISSUED`), the change is undone.
 - **Steps.** A step's `status` is one of the shipment statuses, or `DELAYED` or `DELIVERY_FAILED`, which leave the shipment's status as it

@@ -9,7 +9,7 @@ Read the root `AGENTS.md` first. This file adds only what is particular to this 
 - **Events:** sends `InvoicePaid` (declared in `orders.api`, so no circle forms). Hears `OrderCancelled` (deletes the order's
   `DRAFT` invoice; refuses once it is `ISSUED`) and `ShipmentCharged` (adds a freight line to the `DRAFT` invoice; refuses with
   `INVOICE_ALREADY_ISSUED` once it is issued, which undoes the booking).
-- **Rules:** one invoice per order, only for `CONFIRMED`, `SHIPPED` or `DELIVERED` orders; 5% tax on the invoice total, stored
+- **Rules:** one invoice per order, only for `CONFIRMED`, `SHIPPED` or `DELIVERED` orders; 5% tax on the invoice subtotal, stored
   per invoice; column `invoice_number`. Exact shapes in `docs/contracts.md` under Billing.
 - **Platform admin:** may read every company's invoices and payments in an audit view, and write nothing through it. The check
   comes from `core.api`.
