@@ -16,7 +16,11 @@ public interface Shipments {
 
     enum Status { BOOKED, PICKED_UP, IN_TRANSIT, AT_CUSTOMS, DELIVERED, CANCELLED }
 
-    /** @param freightMinor 0 when there is no charge; @param currency always the order's currency */
+    /**
+     * @param pickupOn null until known, as after an automatic booking; @param deliverBy null until a carrier and a pick-up date are set
+     * @param weightKg null until the seller enters it
+     * @param freightMinor 0 when there is no charge; @param currency always the order's currency
+     */
     record ShipmentView(UUID id, UUID orderId, Status status, String pickupCity, String pickupCountry, String deliveryCity,
                         String deliveryCountry, LocalDate pickupOn, LocalDate deliverBy, BigDecimal weightKg,
                         long freightMinor, CurrencyCode currency) {}
